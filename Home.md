@@ -2,10 +2,16 @@
 
 
 ![](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Logo.png)
+(December 2023)
 
-# General overview and workflow
+
+# Introduction
 
 Multichannel-GPR is a collection of Matlab-Scripts for processing and visualization of GPR data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI and Pulse EKKO data. Once in the correct *.mat format, the processing scripts can be applied independent of the original data format.
+
+# Getting started with MultichannelGPR
+
+1. Clone the repository: `git clone `
 
 The scripts are sorted in different folders and this folder structure has to be correct to ensure proper setting of paths in the scripts.
 
