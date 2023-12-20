@@ -1,40 +1,39 @@
 # Welcome to the MultichannelGPR wiki!
 
-
-![](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Logo.png)
+![Logo](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Logo.png)
 (December 2023)
-
 
 # Introduction
 
-Multichannel-GPR is a collection of Matlab-Scripts for processing and visualization of GPR data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI and Pulse EKKO data. Once in the correct *.mat format, the processing scripts can be applied independent of the original data format.
+MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI and Pulse EKKO data. Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
+(https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
+
+Note: The scripts have not been tested with Octave!
 
 # Getting started with MultichannelGPR
 
-1. Clone the repository: `git clone `
+1. Clone the repository: `git clone git@github.com:tinawunderlich/MultichannelGPR.git` or download a zip-file.
+1. You will now have a folder structure containing MATLAB scripts. The scripts are sorted in different folders and this folder structure has to be correct to ensure proper setting of paths in between the scripts.
+1. When running a script and a message occurs saying "File xy.m is not found in the current folder or on the MATLAB path", please choose "Change folder".
+1. For the general workflow for your specific data, have a look below. 
+1. Please make sure that your paths and file names do not contain any spaces.
 
-The scripts are sorted in different folders and this folder structure has to be correct to ensure proper setting of paths in the scripts.
+# Data requirements
+You need GPR data from one of these equipments:
 
+### Mala MIRA
 **Mala MIRA data** used for this program is the one intended to be used for rSlicer (later named as “the rSlicer folder”). This data consists for every profile of
-
 1. a *.rad* file (ascii) with the general settings such as number of samples, time range and offsets of the antennas to the positioning device (prisma for total station or GPS antenna),
-
 2. a *.pos* file (ascii) with trace numbers and corresponding coordinates (of the positioning device), and
-
 3. a *.rd3* file (binary) with the data of all traces and channels for this profile.
 
 The main script of the program is called [Mala3D.m](Scripts_for_3D/Mala3D), which loads these three data files for
 each profile, converts the raw data to *.mat* files, applies processing steps to the data and saves them as *.mat* files and then bins the data on a regular grid. If the area size is larger than handable by the computer, it can be divided into several rectangles.
 
-The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the Multichannel-GPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
-(https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to save the data in *.sgy* format for use in other programs.
-
-Note: The scripts have not been tested with Octave!
-
 The connections between the scripts (blue ellipsoids) with input and output data
 (hexagons) is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given below.
 
-![Workflow](uploads/f995b2b185e8d35fa9404b3e0dc1eb87/Workflow.png)
+![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow.png)
 _Architecture of Multichannel-GPR (blue ellipsoids are scripts, hexagons are datasets)_
 
 
