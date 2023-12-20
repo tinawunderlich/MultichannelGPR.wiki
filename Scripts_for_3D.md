@@ -1,3 +1,7 @@
+## Mala3D.m
+
+text
+
 ## Bins2radargrams.m
 
 This script is used to create radargrams along bins from 3D binned data from *3D_Grid_R?* folders in one data file *radargrams.mat*. If *proc=1*, processed data from */3D_Grid_R?/processed*-folder is used.
