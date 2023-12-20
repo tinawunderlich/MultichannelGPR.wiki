@@ -1,6 +1,7 @@
-Welcome to the MultichannelGPR wiki!
+# Welcome to the MultichannelGPR wiki!
 
 
+![](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Logo.png)
 
 # General overview and workflow
 
