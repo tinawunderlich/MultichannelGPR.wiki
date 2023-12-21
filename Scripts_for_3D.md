@@ -22,19 +22,21 @@ Files are saved in folder *Radargrams_bins*. If processed data has been used for
 If data is measured on several days and the coupling between the measurements changed, e.g. due to rain, the timeslices can look heterogeneous. To adjust the timeslices, the data from the two days need to be processed individually by make_Timeslices.m first and stored in two folders (e.g. day1, day2). Then the script Joining_Adjusting_Tsl.m reads the timeslices from the two folders, subtracts a mean or median value from each timeslice and joins them together. The resulting complete timeslices are stored in a new folder in the same format as other timeslices and can be plotted with plot_Timeslices.m.
 
 ## Joining_Areas.m
-This script can be used to combine data of rectangles to one area. For big campaigns this could be limited by computer memory. Required are files in the 3D_Grid_R* folders of the rectangles selected at numbers. If proc=1 the processed data stored in /3D_Grid_R*/proc will be used. Subtraction of a mean or median trace is optional.
-The data sets will be combined and stored in the folder CompleteArea. data.mat contains the joined data, mask.mat whether a bin contains data, xgrid.mat and ygrid.mat the coordinates and topo.mat the elevation of the bins.
+This script can be used to combine data of rectangles to one area. For big campaigns this could be limited by computer memory. Required are files in the *3D_Grid_R?* folders of the rectangles selected at *numbers*. If *proc=1* the processed data stored in *3D_Grid_R?/proc* will be used. Subtraction of a mean or median trace is optional.
+The data sets will be combined and stored in the folder *CompleteArea*. *data.mat* contains the joined data, *mask.mat* whether a bin contains data, *xgrid.mat* and *ygrid.mat* the coordinates and *topo.mat* the elevation of the bins.
 The script is not necessary before make_Timeslices.m or Processing_3Dblocks.m, which include merging of the blocks itself.
 
 ## Joining_Bins.m
-In some cases you might have split your multichannel data into several channels and binned them separately. Thus, you have the same binning rectangles containing different data. You can now use this script for merging the data in these bins.
+In some cases you might have split your multichannel data into several channels and binned them separately. Thus, you have the same binning rectangles containing different data. You can now use this script for merging the data in these bins. The data is not interpolated.
 
 ## make_Radargram.m
-This script is used to extract radargrams from binned data from the 3D_Grid_R* folders (with * being the numbers of rectangles given at rect_start and rect_end). If proc=1 processed data from /3D_Grid_R*/processed folder is used.
-Required files are those stored in 3D_Grid_R* folders. At dx you have to give the correct bin spacing of the 3D blocks.
+This script is used to extract radargrams from binned data from the *3D_Grid_R?* folders (with ? being the numbers of rectangles given at *rect_start* and *rect_end*). If *proc=1* processed data from *3D_Grid_R?/processed* folder is used.
+Required files are those stored in *3D_Grid_R?* folders. At *dx* you have to give the correct bin spacing of the 3D blocks.
 
-For the first possibility the user has to give some values to determine start (tsl_start) and end (tsl_end) of the timeslice on which the radargrams can be selected. The timeslice will be displayed. By clicking at two points a radargram will be extracted between these points with a trace spacing of dxrad.
-Instead of picking locations of radargrams manually a *.txt file can be given with a list of the start and end coordinates (coordinates in columns: xstart ystart xend yend) of the required profiles. The trace spacing of the resulting radargram has to be given at dxrad. 
+You have two possibilities for selecting radargrams:
+
+* For the first possibility the user has to give some values to determine start (*tsl_start*) and end (*tsl_end*) of the timeslice on which the radargrams can be selected. The timeslice will be displayed. By clicking at two points a radargram will be extracted between these points with a trace spacing of *dxrad*.
+* Instead of picking locations of radargrams manually, a *.txt* file can be given with a list of the start and end coordinates (coordinates in columns: xstart ystart xend yend) of the required profiles. The trace spacing of the resulting radargram has to be given at *dxrad*. 
 
 ## make_Timeslices.m
 This script is used to create timeslices from binned data from *3D_Grid_R?*-folders (with ? being the numbers of rectangles given at *rectangles*). If *proc=1* processed data from *rSlicerfolder/3D_Grid_R?/processed* folder is used (created with Processing_3Dblocks.m).
