@@ -97,6 +97,29 @@ This script calculates the amplitude spectrum of the traces and the correspondin
 ## normalize2D.m
 A variable coupling between the antenna and the ground and differences in the energy emitted by the transmitters can lead to vertical stripes along the profiles (Sandmeier 2020). Applying a normalization will reduce this effect because the amplitude of the traces will be adjusted. Every trace will be normalized separately by dividing the trace by the *qclip*-quantile of absolute amplitudes (e.g. if *qclip=0.98* (default value), 98 % of the amplitudes in the normalized traces will be below 1). 
 
+## normalize3D.m
+This script normalizes all traces of a 3D block as described for 2D above.
 
+## reduceNumberOfSamples.m
+When you recorded the data with a high number of samples and want to reduce the file size, you can reduce the number of samples by just taking each n-th sample.
 
+## removeHorizontalLines.m
+The ground and air wave are seen as horizontal lines at the surface and some background noise may also cause horizontal lines at larger times. By subtracting a mean or median trace these effects can be removed. If *meanmedian=1* or *meanmedian=’mean’* the mean trace will be subtracted. Otherwise the median trace will be subtracted. *numtraces* specifies the number of traces for a moving window over which the mean or the median is calculated. If *numtraces=0* all traces of a profile are used. 
+
+## semblanceSmoothing.m
+This processing step will compare the value of a datapoint in a 3D grid to its surrounding datapoints in order to smooth the data (based on [Wilken at al. 2019](https://onlinelibrary.wiley.com/doi/10.1002/arp.1735)). The user can choose between a double cone (*sembflag=1*) or a rotating slice (*sembflag=2*) with the datapoint for comparison in the centre (see figure below). The rotating slices or cones are moved through the whole 3D data cube with every point in the center and the semblance is calculated as
+
+$S(x_i, y_i, t_i, d_k) = \frac{(\sum{Amplitudes on cone})^2}{\sum{(Amplitudes on cone)^2}}$
+
+with $S(x_i, y_i, t_i, d_k)$ being the semblance for gridpoint $(x_i, y_i, t_i)$ and dip $d_k$.
+
+For every point the maximum semblance for all different slices and cones centered around this point will be calculated and for the settings with maximum semblance the mean of all points on the cone or slice will be calculated resulting in smoothing of the data cube. Then this smoothed data cube is multiplied with a coherence filter *C=SmaxL* using the maximum semblance cube *Smax* and the exponent *L=sembexp*. If *L* is larger, more incoherent noise will be suppressed.
+
+![semblance](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Semblance.png)
+
+_Semblance smoothing operator for sembflag=2 (left, rotating slice) and sembflag=1 (right, double cone). The center point is marked in red with red line around which the slice is rotated in steps of 10° (for sembflag=2). Due to the regular grid points (sample points) in the 3D cube, the slice and cone will be approximated by points on this grid (c: yellow points for cyan slice, green points for blue slice)._
+
+## spectralWhitening.m
+In order to adjust the signal between different channels of the system and to filter out noise spectral whitening can be applied. [Lee (1986)](https://pubs.usgs.gov/of/1986/0108/report.pdf) proposed spectral whitening in the frequency domain as $S^~(\omega) = S(\omega) * A^{\alpha - 1)}(\omega)$, where S ̃(ω) is the output of the spectral whitening in the frequency domain, 𝑆(𝜔) is the original trace in frequency domain, 𝐴(𝜔) is the amplitude spectrum of the autocorrelation of the original trace and $\alpha$ controls the amount of spectral whitening. In order to stabilize the process the script uses a mean amplitude spectrum of the autocorrelation of all input traces as filter. This is done for every channel individually. After inverse Fourier transform the traces are divided by the squareroot of alpha in order to get approximately the same amplitude level as before.
+> Note: Please use this function with caution, I’m still not satisfied with the result.
 
