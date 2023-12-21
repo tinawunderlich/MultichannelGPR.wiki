@@ -77,6 +77,8 @@ If the coordinates have not been recorded directly with the equipment and hand m
 In a next step, you can change to mode=2 and give mode2_options=[2 1; 3 -1]. This means that 1 marker will be added in profile 2 and 1 marker has to be deleted in profile 3. You can also add/delete markers in the same profile (e.g. for misplaced markers). For each line in mode2_options the corresponding radargram will be displayed and you can interactively set/delete markers by clicking. The file *_coordinates.txt will be updated. Again, open this file and set the correct starting and ending coordinates of the profiles.
 Then, change to mode=3, in which the file with the correct coordinates will be read. These coordinates are assigned to the markers. If dx~=0, a constant trace spacing of dx will be calculated and all traces before the first marker and after the last marker will be cut. The radargrams can be saved as *.mat or *.sgy-files.
 
+After conversion and assigning of coordinates, all scripts can be used for further processing and visualization, except of Mala3D.m. For a general workflow, please have a look at the figure above.
+
 ## Sensors&Software Pulse EKKO
 You can import data measured with a **Pulse EKKO system** and a survey wheel using the script EKKO_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
