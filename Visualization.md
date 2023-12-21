@@ -35,6 +35,9 @@ This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-
 ## saveFigures_vgrid.m
 This script saves the velocity models in *vgrid.mat* used for migration as *.png* or *.eps*-files. It is also possible to export the models as georeferenced PNGs, where t0 aligns with the profile coordinates and time is perpendicular to it. These can be directly loaded into QGIS.
 
+## saveProfileLocations.m
+With this script you can export a *shape*-file for direct import into QGIS with the locations of the profiles in *radargrams.mat*.
+
 ## Tsl_Radargrams.m
 When starting the script you have to choose a folder containing timeslices and a folder containing radargrams in the format *radargrams.mat* (and corresponding *.mat*-files). When the area has been rotated during Mala3D.m or Radargrams2bins.m and thus has local coordinates, the two plots will not be connected (see figure below, see also the coordinates at the axes of the timeslice-plot in comparison with the X,Y-coordinates of the radargram). 
 
