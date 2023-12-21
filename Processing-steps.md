@@ -8,5 +8,12 @@ This script applies a gain curve to the data. The gain parameters in dB can be a
 _Top: Before application of gain, bottom: After application of gain_
 
 ## attenuationcorrection.m
-Electromagnetic impulses are attenuated as they pass through a geological medium due to absorption. This processing step corrects the attenuation effect by multiplying the trace with a factor eαz with
+Electromagnetic impulses are attenuated as they pass through a geological medium due to absorption. This processing step corrects the attenuation effect by multiplying the trace with a factor $e^{\alpha z}$ with
 
+$\alpha = 0.5 * \sigma * \sqrt{\frac{\mu_0}{\epsilon_0*\epsilon_r}}$
+
+$v = \sqrt{\epsilon_0*\epsilon_r*\mu_0}$
+
+$z = 0.5 * t * v$
+
+with velocity (v in m/s), attenuation coefficient ($\alpha$ in 1/m) , depth (z in m), time (t in s), $\epsilon_0 = 8.854 * 10^{-12} \frac{As}{Vm}$ and $\mu_0 = 4 * \pi * 10^{-7} \frac{H}{m}$
