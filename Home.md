@@ -8,7 +8,7 @@
 MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental) and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
-Note: The scripts have not been tested with Octave!
+> Note: The scripts have not been tested with Octave!
 
 # Getting started with MultichannelGPR
 
@@ -47,11 +47,11 @@ _Architecture of MultichannelGPR (blue ellipsoids are scripts, hexagons are data
 
 The proposed workflow for Mala MIRA data is following:
 
-1. [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Check_t0m) (find best settings for t0 correction, which is probably "channelshift")
-1. [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Process_SignleProfilem) (find best order of processing steps and export this list of steps for use in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm))
+1. [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#check_t0m) (find best settings for t0 correction, which is probably "channelshift")
+1. [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) (find best order of processing steps and export this list of steps for use in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm))
 1. [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) (use the settings determined in the previous step to process the data before binning)
 
-Now you should have the binned 3D blocks of data and the processed radargrams. Depending on what your aim is and if you need additional processing steps applied on either the 3D-blocks or the radargrams you can use different scripts now. To have a first look at the data now, it is convenient to make timeslices using the script [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Timeslicesm) and plot the timeslices together with the radargrams using [Tsl_Radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#Tsl_Radargramsm). To have a look at the binned 3D block from all directions use [View_3Dblock.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#View_3Dblockm).
+Now you should have the binned 3D blocks of data and the processed radargrams. Depending on what your aim is and if you need additional processing steps applied on either the 3D-blocks or the radargrams you can use different scripts now. To have a first look at the data now, it is convenient to make timeslices using the script [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) and plot the timeslices together with the radargrams using [Tsl_Radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#Tsl_Radargramsm). To have a look at the binned 3D block from all directions use [View_3Dblock.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#View_3Dblockm).
 
 For further processing of the binned 3D blocks use [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Processing_3Dblocksm) and for generation of radargrams from the binned data (either along the binning grid or freely along straight lines) use can use [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm) or [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm).
 
