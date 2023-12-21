@@ -5,7 +5,7 @@
 
 # Introduction
 
-MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI and Pulse EKKO data. Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
+MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental) and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
 Note: The scripts have not been tested with Octave!
@@ -17,6 +17,7 @@ Note: The scripts have not been tested with Octave!
 1. When running a script and a message occurs saying "File xy.m is not found in the current folder or on the MATLAB path", please choose "Change folder".
 1. For the general workflow for your specific data, have a look below. 
 1. Please make sure that your paths and file names do not contain any spaces.
+1. If you encounter problems, this might be caused by a variety of things, including "new" data formats that I have never tested (this can even be caused by different software versions when collecting data, a different mode of collection or another GPS/total station device). You can create a bug report or suggest new/improved features using issues.
 
 # System requirements
 
@@ -60,7 +61,32 @@ If you have divided the area into several rectangles you can join these together
 
 The data is stored in a specific folder structure inside the rSlicer folder (Figure below).
 
-Renaming of folders is possible, but might lead sometimes to errors and malfunctioning and should thus be used carefully.
+Renaming of folders is possible, but might lead sometimes to errors and malfunctioning and should thus be used carefully. Folders that need to be named as they are: 3D_Grid_R*, profiles2mat, proc. 
 
-![Ordnerstruktur](uploads/a88d5c826e5ad81034ee6c6f1f23b114/Ordnerstruktur.png)
-*Folder structure contained in the rSlicer folder*
+![Ordnerstruktur](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Ordnerstruktur.png)
+
+_Folder structure contained in the rSlicer folder_
+
+## GSSI data
+**GSSI data** collected with SIR20, SIR3000, SIR30 and SIR4000 and using a variety of antennas (e.g. also DF antenna) can be loaded into MATLAB with DZT_Convert.m. This results in the general *.mat*-format required for MultichannelGPR (see here). 
+If coordinates were collected directly with a GPS or total station (files *.dzg and *.dzx), these files are also read and combined with the GPR data. 
+If the coordinates have not been recorded directly with the equipment and hand markers have been used, you can assign coordinates using Set_Coordinates.m. First, if mode=1 the radargrams are read and a file *_coordinates.txt (with * being the name of dzt-files) is exported. You can then open the txt-file and check for the correct number of markers. In the example file in the figure below all profiles should have 39 markers, i.e. Profile 1 is ok, in profile 2 one marker is missing and in profile 3 one marker has to be deleted.
+
+![Coordinates file](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/CoordinatesGSSI.png)
+
+In a next step, you can change to mode=2 and give mode2_options=[2 1; 3 -1]. This means that 1 marker will be added in profile 2 and 1 marker has to be deleted in profile 3. You can also add/delete markers in the same profile (e.g. for misplaced markers). For each line in mode2_options the corresponding radargram will be displayed and you can interactively set/delete markers by clicking. The file *_coordinates.txt will be updated. Again, open this file and set the correct starting and ending coordinates of the profiles.
+Then, change to mode=3, in which the file with the correct coordinates will be read. These coordinates are assigned to the markers. If dx~=0, a constant trace spacing of dx will be calculated and all traces before the first marker and after the last marker will be cut. The radargrams can be saved as *.mat or *.sgy-files.
+
+## Sensors&Software Pulse EKKO
+You can import data measured with a **Pulse EKKO system** and a survey wheel using the script EKKO_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
+
+## Radarteam Cobra CDB
+You can import data measured with a **Cobra CDB system** and a GPS using the script Radarteam_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
+
+## Other data
+The *.mat*-format for radargrams in MultichannelGPR is as follows and you can bring any GPR data in this format in order to use the functionality of the program. The basic data consists of four files: *global_coords.mat, radargrams.mat, t.mat* and *x.mat*.
+1. global_coords.mat contains 1 x n cells (with n=number of profiles*channels). In each cell you have a matrix of size ntr x 3 (with ntr=number of traces), which contains the coordinates of each trace (first column is Easting, second is Northing and third is the height).
+1. radargrams.mat contains 1 x n cells (with n=number of profiles*channels). In each cell you have a matrix of size ns x ntr (with  ntr=number of traces and ns=number of samples),  which contains the amplitude values.
+1. t.mat is a vector of size 1 x ns (with ns=number of samples) containing the time vector in nanoseconds.
+1. x.mat contains 1 x n cells (with n=number of profiles*channels). In each cell you have a vector of size 1 x ntr (with ntr=number of traces), which contains the local coordinate along the profile, thus starting at 0 m and continuing until the length of the profile. 
+
