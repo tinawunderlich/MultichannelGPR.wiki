@@ -16,4 +16,5 @@ $v = \sqrt{\epsilon_0*\epsilon_r*\mu_0}$
 
 $z = 0.5 * t * v$
 
-with velocity (v in m/s), attenuation coefficient ($\alpha$ in 1/m) , depth (z in m), time (t in s), $\epsilon_0 = 8.854 * 10^{-12} \frac{As}{Vm}$ and $\mu_0 = 4 * \pi * 10^{-7} \frac{H}{m}$
+with velocity (v in m/s), attenuation coefficient ($\alpha$ in 1/m) , depth (z in m), time (t in s), $\epsilon_0 = 8.854 * 10^{-12} \frac{As}{Vm}$ and $\mu_0 = 4 * \pi * 10^{-7} \frac{H}{m}$.
+The relative dielectric permittvity $\epsilon_r$ [no unit] (*eps*) and the electrical conductivity $\sigma$ [S/m] (*sigma*) have to be given by the user.
