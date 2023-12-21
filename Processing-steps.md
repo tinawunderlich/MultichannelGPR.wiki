@@ -86,5 +86,17 @@ This processing step applies a wave number high pass, which filters out wave num
 
 ![khighpass2](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/khighpass2.png)
 
-_This figure shows the effect on a radargram using $kmax = 0.02 m^{-1}$ (Top: before, Bottom: After filtering)._
+_This figure shows the effect on a radargram using kmax = 0.02 1/m (Top: before, Bottom: After filtering)._
+
+## linearInterpolation_3Dcube.m
+This script uses all data pixels for each sample slice of the 3D cube to interpolate the gaps in between linearly with a scattered interpolant function. The radius of missing data pixels that shall be interpolated can be given.
+
+## makeAmpspec.m
+This script calculates the amplitude spectrum of the traces and the corresponding frequency vector and can be used in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
+
+## normalize2D.m
+A variable coupling between the antenna and the ground and differences in the energy emitted by the transmitters can lead to vertical stripes along the profiles (Sandmeier 2020). Applying a normalization will reduce this effect because the amplitude of the traces will be adjusted. Every trace will be normalized separately by dividing the trace by the *qclip*-quantile of absolute amplitudes (e.g. if *qclip=0.98* (default value), 98 % of the amplitudes in the normalized traces will be below 1). 
+
+
+
 
