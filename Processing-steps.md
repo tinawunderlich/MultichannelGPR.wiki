@@ -1,4 +1,6 @@
-A description of every script contained in the processing folder is presented here in alphabetical order. Each script requires single data traces or data stored in matrices. Information on the required input is found at the beginning of each script. This documentation only focuses on the effects. For the mathematical expressions please consult the code. The figures below show data on which other processing steps could have been applied previously.
+A description of every script contained in the processing folder is presented here in alphabetical order. Each script requires single data traces or data stored in matrices. Information on the required input is found at the beginning of each script. But normally the script such as [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) or [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) handle the input for you.
+
+This documentation only focuses on the effects. For the mathematical expressions please consult the code. The figures below show data on which other processing steps could have been applied previously.
 
 ## applygain.m
 This script applies a gain curve to the data. The gain parameters in dB can be assigned to five equally long intervals (width depends on length of the trace) by the user. Gain parameters used in the figure below are *[-20, 5, 15, 25, 35] dB*, which are equally distributed over 100 ns time range.
@@ -18,3 +20,59 @@ $z = 0.5 * t * v$
 
 with velocity (v in m/s), attenuation coefficient ($\alpha$ in 1/m) , depth (z in m), time (t in s), $\epsilon_0 = 8.854 * 10^{-12} \frac{As}{Vm}$ and $\mu_0 = 4 * \pi * 10^{-7} \frac{H}{m}$.
 The relative dielectric permittvity $\epsilon_r$ [no unit] (*eps*) and the electrical conductivity $\sigma$ [S/m] (*sigma*) have to be given by the user.
+
+## bandpass_gpr.m
+This processing step filters out frequencies lower and higher than the frequencies that have been given by the user. The variables of the limits are *fstart* for the lowest frequency and *fend* for the highest frequency that will be kept. The unit is MHz. The figure below shows how the slopes of the filter are determined. 
+
+![bandpass](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Bandpass.png)
+
+The figure below shows the effect on a radargram on which a bandpass of 50-400 MHz has been applied (frequency of the antenna was 200 MHz).
+
+![bandpass2](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Bandpass2.png)
+
+_a) before bandpass, b) after bandpass_
+
+## channelshift.m
+This processing step is one of the methods that can be used for t0-time correction, especially for multi-channel data. This script shifts the channels of a profile either by *shiftsamples* determined before or tests different shifts of up to a maximum sample number given at *maxshift* to determine the best correlation coefficient with the reference channel which is always channel 1 (mean traces of each channel will be used for the calculation of the correlation corefficient). It can be chosen whether the same *shiftsamples* will be used for all profiles (*OneOrAll=1*) or if the shift and the correlation will be tested for each profile individually (*OneOrAll=2*). The figure below shows the variation of the *shiftsamples* of a campaign. 
+
+![shiftsamples](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Channelshift.png)
+
+_Variation of shifts of each profile for the best coherence with channel 1_
+
+Additionally a cross profile shift can be applied to correct possible offsets of channel 1 between the profiles. The figure below shows the effect on Channel 1 of the profiles after the application of cross profile shift and the normal channelshift. For some data using the same channel shift will work nearly as fine as testing each profile and will save much time in the processing. 
+
+![channelshift](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Channelshift2.png)
+
+_a) Channel 1 of each profile before application of crosschannelshift; b) After application of crosschannelshift c) shiftsamples for Channelshift of channel 1 between profiles_
+
+The next figure shows the effect of the channelshift on the recorded data of the channels of one profile. Used *shiftsamples* in this case were 0, -6 -16, 10, 2, -3, -2, 1.
+
+
+![channelshift2](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Channelshift3.png)
+
+_Radargrams of all channels of one profile. Top: before channelshift, bottom: after channelshift_
+
+
+## coherence.m
+Coherence describes if neighbouring traces are highly equal with respect to amplitude, phase shift and frequency content. For each sample of a GPR trace in a 3D binned data block, first the correlation coefficient (*cc*) between this trace and each of the surrounding 4 traces is calculated for a defined time window (e.g. half a wavelength or one wavelength). In a second step the coherence (*C*) is calculated as *C=1-cc*. Therefore the coherence has values in the interval [0 2]. *C=0* means that the traces are very similar, *C=2* means high deviation. The resulting 3D block of coherence can be used as input for the creation of timeslices (Code based on the paper by [Trinks & Hinterleitner, 2020](https://www.mdpi.com/2072-4292/12/10/1583)).
+
+## constTraceDist.m
+This processing step can be used to make a constant trace spacing. This is especially useful for GSSI data acquired with hand marker or GPS, which results in variable trace spacing of the raw data. The amplitudes for each sample are linearly interpolated onto a constant trace spacing of *dist*, where *dist* has to be given by the user.
+
+## cutTWT.m
+This processing step shortens the length of the time vector, data and time-axis of plots of radargrams to a certain time, which is set by *tmax [ns]*. This is useful if the lower part of a radargram is useless for interpretation because the recording period was too long or the penetration depth was much lower as expected. Furthermore, using a bandpass might result in artifacts at the end of the traces of the recording period which leads to a distortion of the colour scale after applying spherical divergence correction and/or a gain function (will be corrected in a future version). Therefore, cutting the length of the traces should be considered. 
+
+## DCremoval.m
+This processing step removes the amplitude offset of each trace individually. A mean of the trace will be calculated and subtracted. Thereby the trace will be shifted to vary around zero amplitude.
+
+## envelope.m
+This script calculates the envelope of each trace in the 3D data cube.
+
+## exchange_x_y.m
+If you have a left-handed coordinate system in your local coordinates, you can use this function to exchange x and y and thus make a right-handed coordinate system (Figure below). This is required for a Helmert coordinate transformation.
+
+![exchangexy](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/coordsystem.png)
+
+## idw3dblock.m
+This script applies an inverse distance weighting interpolation in 2D for each sample slice in a 3D binned block.
+
