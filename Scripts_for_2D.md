@@ -47,7 +47,7 @@ Sometimes you can have two different datasets in the required *.mat*-format, but
 This is a script for making a new depth vector with constant *dz* and adjusting the radargrams: When you applied topomigration with given *zmin/zmax* but different velocity models for each profile, the radargrams will all have different *dz* and thus different lengths. With this script the depth vector and radargrams are interpolated onto a unique depth vector with constant *dz*.
 
 ## prepareMigrationFiles.m
-For the migrations in Processing.m you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration). You can either create them manually in the correct format or use this script.
+For the migrations in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration). You can either create them manually in the correct format or use this script.
 For the velocity model you have different options:
 
 1. A constant velocity for all profiles.
@@ -60,15 +60,15 @@ For the topography you can either use the topography already incorporated in *gl
 There is also an option for smoothing the topography along the radargram, which is highly recommended!
 The resulting files are *vgrid.mat* and *topo.mat*. Both contain 1 x n cells (with n=number of radargrams). In *vgrid.mat* each cell contains a matrix of size ns x ntr (with ns=number of samples and ntr=number of traces) with the velocities for each sample/trace in m/ns. In *topo.mat* each cell contains a matrix of size ntr x 1 with the heights of each trace in m.
 The workflow for processing, preparation of migration files and migration for data in *radargrams.mat*-format is shown in the figure below.
-> Note: Please take care that your data has a constant trace spacing if you want to perform a migration. You can use Processing.m to make a constant trace spacing. This has to be done before preparing your *vgrid.mat* and *topo.mat* files.
+> Note: Please take care that your data has a constant trace spacing if you want to perform a migration. You can use [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) to make a constant trace spacing. This has to be done before preparing your *vgrid.mat* and *topo.mat* files.
 
 ![migration files](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/MigrationGSSI.png)
 
 ## Process_SingleProfile.m
-This script is used to test all available processing steps in order to show immediate changes in the data. It is provided with a graphical user interface (GUI, see figure below). Saving the order and parameters of the applied processing steps into a file *setting.txt* is optional and can be used in Mala3D.m. No processed data will be saved.
+This script is used to test all available processing steps in order to show immediate changes in the data. It is provided with a graphical user interface (GUI, see figure below). Saving the order and parameters of the applied processing steps into a file *setting.txt* is optional and can be used in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm). No processed data will be saved.
 Required files are 
 
-1. for Mala: *.rd3* (data file) with all channels in one file, *.rad (header file) and *.pos (positioning file) (=rSlicer folder).
+1. for Mala: *.rd3* (data file) with all channels in one file, *.rad (header file) and *.pos (positioning file) (=*rSlicer* folder).
 1. for GSSI: *.DZT* (data file).
 1. for MultichannelGPR *.mat*-format: *radargrams.mat, t.mat, x.mat* and *global_coords.mat*.
 
@@ -84,11 +84,11 @@ c.	Which channel of which profile shown can be selected with these two menues. I
 
 d.	Aspect ratio specifies the proportions of the axes of the plot.
 
-e.	The processing step of any box ticked in part g) will be shown in this register in the order in which they got selected. It is possible to change the sequence by either unticking or ticking the boxes in a different order or by dragging steps to the position wanted. Apply applies the currently selected processing steps to the profile and its channel(s) which are shown in the plot. *Delete all* clears the register. *Save settings* generates a file *Settings.txt* which contains all selected processing steps and information in the same order. It can be directly used for Mala3D.m or Processing.m.
+e.	The processing step of any box ticked in part g) will be shown in this register in the order in which they got selected. It is possible to change the sequence by either unticking or ticking the boxes in a different order or by dragging steps to the position wanted. Apply applies the currently selected processing steps to the profile and its channel(s) which are shown in the plot. *Delete all* clears the register. *Save settings* generates a file *Settings.txt* which contains all selected processing steps and information in the same order. It can be directly used for [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
 
 f.	This plot shows the channel(s) of the profile selected in part c). If *All* is chosen for displayed channels the red lines divide the channels from each other. It depends on the selection made in part b) if raw or processed data is shown.
 
-h.	The processing steps can be chosen in this part of the GUI. Parameters can be changed for some steps. The fields only activate if the step is ticked or a variation is possible (e.g. for some methods of t0 correction). For testing different t0 correction methods using Check_t0.m previously is a better and faster option. Isochrone migration requires a vrms-vector and the corresponding t-vector as *.mat*-files. The path to each of them has to be set by clicking into the field and pressing return. A window will pop up in which the file can be selected. The order in which the different steps are selected is the same as the application will apply by pressing Apply in part e). How to change the order of the processing steps is described in part e).
+h.	The processing steps can be chosen in this part of the GUI. Parameters can be changed for some steps. The fields only activate if the step is ticked or a variation is possible (e.g. for some methods of t0 correction). For testing different t0 correction methods using [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#check_t0m) previously is a better and faster option. Isochrone migration requires a vrms-vector and the corresponding t-vector as *.mat*-files. The path to each of them has to be set by clicking into the field and pressing return. A window will pop up in which the file can be selected. The order in which the different steps are selected is the same as the application will apply by pressing Apply in part e). How to change the order of the processing steps is described in part e).
 
 Descriptions of the individual processing steps can be found here.
 
@@ -98,13 +98,13 @@ This script can be used to apply processing steps to radargrams stored in format
 ![Processing](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/settingsRadargrams.png)
 
 ## profiles2radargrams.m
-This script is used to store the data of processed profiles from Mala3D.m in one data file *radargrams.mat*. For small campaigns this also can be done by setting *rad=1* in Mala3D.m.
+This script is used to store the data of processed profiles from [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) in one data file *radargrams.mat*. For small campaigns this also can be done by setting *rad=1* in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm).
 Required files are *?_info.mat* (with ? being the name of the data file + profile number) from the *rSlicerfolder/profiles2mat*-folder,	*profileinfo.mat* and *?.mat* from the *rSlicerfolder/profiles2mat/proc*-folder.
 The computer system has to be given at *platform* (1 Linux, 2 Mac, 3 Windows). Name of the data files (*name*), number of profiles (*profiles*) and channels (*channels*) has to be given too.
 The script will check if the memory required for creating *radargrams.mat* is larger than the memory available. In this case the script will stop and the number of selected profiles or channels has to be reduced. Otherwise the script will continue with writing the data of the profiles and channels in *radargrams.mat*. Information on which profiles and channels are stored in there can be found in *radargrams.txt*. *x.mat* contains the x-coordinates for the traces along a channel for each channel of each profile in a cell, *global_coords.mat* contains the corresponding global coordinates of the traces, also in cells. *t.mat* is the time vector. The files will be stored in *profiles2mat/proc*.
 
 ## radargrams2sgy.m
-This script exports the radargrams created with Mala3D.m or from another script in the *radargrams.mat* format to *.sgy*. These *.sgy*-files can be read into Kingdom Suite or other programs.
+This script exports the radargrams created with [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or from another script in the *radargrams.mat* format to *.sgy*. These *.sgy*-files can be read into Kingdom Suite or other programs.
 
 ## Sort_Radargrams.m
 This script assumes parallel profiles over an area and sorts them from south to north (changing the order of radargrams in the file)
