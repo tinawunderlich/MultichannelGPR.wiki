@@ -76,6 +76,9 @@ If you have a left-handed coordinate system in your local coordinates, you can u
 ## idw3dblock.m
 This script applies an inverse distance weighting interpolation in 2D for each sample slice in a 3D binned block.
 
+## idw3dblock_topo.m
+This script applies an inverse distance weighting interpolation in 2D for each sample slice in a 3D binned block with topography (because then each sample slice has different samples with values and NaN).
+
 ## interpolation.m
 Gaps in the radargrams might occur because of missing traces due to technical malfunctions or by calculating a too narrow constant trace spacing. Applying this processing step will close gaps of a given width (*gap*) by interpolation using the mean of the neighbouring traces.
 
