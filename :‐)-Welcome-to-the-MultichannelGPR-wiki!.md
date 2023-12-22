@@ -6,6 +6,14 @@
 MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental) and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
+What MultichannelGPR **is**: 
+* A collection of scripts for GPR processing, depending on the needs of every user and data set.
+* A flexible tool with control and access to the data at any stage.
+* Easy export possibilities for figures of radargrams, timeslices and 3D-blocks.
+
+What MultichannelGPR **is not**: 
+* A finished program with one single GUI where you can click on buttons ("black box").
+
 > Note: The scripts have not been tested with Octave!
 
 ## Getting started with MultichannelGPR
