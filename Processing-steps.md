@@ -120,6 +120,33 @@ For every point the maximum semblance for all different slices and cones centere
 _Semblance smoothing operator for sembflag=2 (left, rotating slice) and sembflag=1 (right, double cone). The center point is marked in red with red line around which the slice is rotated in steps of 10° (for sembflag=2). Due to the regular grid points (sample points) in the 3D cube, the slice and cone will be approximated by points on this grid (c: yellow points for cyan slice, green points for blue slice)._
 
 ## spectralWhitening.m
-In order to adjust the signal between different channels of the system and to filter out noise spectral whitening can be applied. [Lee (1986)](https://pubs.usgs.gov/of/1986/0108/report.pdf) proposed spectral whitening in the frequency domain as $S^~(\omega) = S(\omega) * A^{\alpha - 1)}(\omega)$, where S ̃(ω) is the output of the spectral whitening in the frequency domain, 𝑆(𝜔) is the original trace in frequency domain, 𝐴(𝜔) is the amplitude spectrum of the autocorrelation of the original trace and $\alpha$ controls the amount of spectral whitening. In order to stabilize the process the script uses a mean amplitude spectrum of the autocorrelation of all input traces as filter. This is done for every channel individually. After inverse Fourier transform the traces are divided by the squareroot of alpha in order to get approximately the same amplitude level as before.
+In order to adjust the signal between different channels of the system and to filter out noise spectral whitening can be applied. [Lee (1986)](https://pubs.usgs.gov/of/1986/0108/report.pdf) proposed spectral whitening in the frequency domain as $\tilde{S}(\omega) = S(\omega) * A^{\alpha - 1}(\omega)$, where $\tilde{S}(\omega)$ is the output of the spectral whitening in the frequency domain, $S(\omega)$ is the original trace in frequency domain, $A(\omega)$ is the amplitude spectrum of the autocorrelation of the original trace and $\alpha$ controls the amount of spectral whitening. In order to stabilize the process the script uses a mean amplitude spectrum of the autocorrelation of all input traces as filter. This is done for every channel individually. After inverse Fourier transform the traces are divided by the squareroot of alpha in order to get approximately the same amplitude level as before.
 > Note: Please use this function with caution, I’m still not satisfied with the result.
+
+## sphericalDivergence.m
+Due to geometrical spreading the signal will lose energy as it travels through the ground. This processing step will correct this effect by multiplying each sample of the traces with the corresponding time value.
+
+
+## t0corr_tresh.m
+This is a possible method for t0 correction. The user sets a certain value for an amplitude threshold and every trace will be cut when this value is reached the first time. If normalization is applied before this t0 correction the value has to be adjusted. To determine the value using Process_SingleProfile.m beforehand is beneficial.
+
+## t0correction.m
+For this correction the t0 time value has to be determined on a reference trace, which is also selectable during Check_t0.m. A cross-correlation between every trace and the reference trace will be calculated individually. The best correlation will be chosen to shift the trace and cut at t0.
+
+
+## t0shift.m
+This method just cuts all traces before t0, which has to be given by the user. This method is for example useful when reducing the pre-recorded part of the trace from GSSI data. I recommend this method for single-channel data with stable t0.
+
+## traceinterpolation.m
+The mean of absolute amplitudes of every trace will be calculated as well as the mean of the absolute amplitude of all traces. If the mean of a trace will be more than *maxfactor* times the mean of all traces or less than *1/minfactor* times the mean of all traces it is considered as a bad trace. If there is only one bad trace it will be replaced by the mean of the two neighbouring traces. If there are more than one bad trace next to each other the traces will be replaced by linear interpolation of the good traces bordering. Bad traces at the edge of a radargram will be substituted with the good trace next to it. *minfactor* and *maxfactor* have to be given by the user. The figure below shows the effect on a radargram using *minfactor=maxfactor=2*.
+> Note: For interpolation missing traces (NaN values), use interpolation.m instead.
+
+![traceinterpolation](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Traceinterpolation.png)
+
+_a) The radargram before TraceInterpolation shows some strange traces; b) After TraceInterpolation;
+c) Traces with a mean of absolute amplitudes above or below a certain threshold defined by minfactor and maxfactor are replaced._
+
+
+## turnProfiles.m
+If profiles have been collected in zigzag-mode, it is nicer for visualization to have them all running in the same direction. This is achieved by using this script in Processing.m.
 
