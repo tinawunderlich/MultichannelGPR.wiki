@@ -1,5 +1,3 @@
-# Welcome to the MultichannelGPR wiki!
-
 ![Logo](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Logo.png)
 (December 2023)
 
