@@ -7,12 +7,14 @@ MultichannelGPR is a collection of Matlab-Scripts for processing and visualizati
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
 What MultichannelGPR **is**: 
-* A collection of scripts for GPR processing, depending on the needs of every user and data set.
+* A collection of scripts for custom-fit GPR processing, depending on the needs of every user and data set.
 * A flexible tool with control and access to the data at any stage.
-* Easy export possibilities for figures of radargrams, timeslices and 3D-blocks.
+* A tool for easy export possibilities for figures of radargrams, timeslices and 3D-blocks.
+* A program with some GUIs for particular purposes.
+* Open for new features and improvements.
 
 What MultichannelGPR **is not**: 
-* A finished program with one single GUI where you can click on buttons ("black box").
+* A finished program with one single GUI where you can click on buttons ("black box") doing an automatic processing of GPR data without user interaction.
 
 > Note: The scripts have not been tested with Octave!
 
