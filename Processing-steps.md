@@ -1,4 +1,4 @@
-A description of every script contained in the processing folder is presented here in alphabetical order. Each script requires single data traces or data stored in matrices. Information on the required input is found at the beginning of each script. But normally the script such as [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) or [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) handle the input for you.
+A description of every script contained in the processing folder is presented here in alphabetical order. Each script requires single data traces or data stored in matrices. Information on the required input is found at the beginning of each script. But normally the scripts such as [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) or [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) handle the input for you.
 
 This documentation only focuses on the effects. For the mathematical expressions please consult the code. The figures below show data on which other processing steps could have been applied previously.
 
@@ -57,7 +57,7 @@ _Radargrams of all channels of one profile. Top: before channelshift, bottom: af
 Coherence describes if neighbouring traces are highly equal with respect to amplitude, phase shift and frequency content. For each sample of a GPR trace in a 3D binned data block, first the correlation coefficient (*cc*) between this trace and each of the surrounding 4 traces is calculated for a defined time window (e.g. half a wavelength or one wavelength). In a second step the coherence (*C*) is calculated as *C=1-cc*. Therefore the coherence has values in the interval [0 2]. *C=0* means that the traces are very similar, *C=2* means high deviation. The resulting 3D block of coherence can be used as input for the creation of timeslices (Code based on the paper by [Trinks & Hinterleitner, 2020](https://www.mdpi.com/2072-4292/12/10/1583)).
 
 ## constTraceDist.m
-This processing step can be used to make a constant trace spacing. This is especially useful for GSSI data acquired with hand marker or GPS, which results in variable trace spacing of the raw data. The amplitudes for each sample are linearly interpolated onto a constant trace spacing of *dist*, where *dist* has to be given by the user.
+This processing step can be used to make a constant trace spacing. This is especially useful for GSSI data acquired with hand marker or GPS, which results in variable trace spacing of the raw data. The amplitudes for each sample are linearly interpolated onto a constant trace spacing of *dist*, where *dist* has to be given by the user. This step is especially important before migration.
 
 ## cutTWT.m
 This processing step shortens the length of the time vector, data and time-axis of plots of radargrams to a certain time, which is set by *tmax [ns]*. This is useful if the lower part of a radargram is useless for interpretation because the recording period was too long or the penetration depth was much lower as expected. Furthermore, using a bandpass might result in artifacts at the end of the traces of the recording period which leads to a distortion of the colour scale after applying spherical divergence correction and/or a gain function (will be corrected in a future version). Therefore, cutting the length of the traces should be considered. 
@@ -69,7 +69,7 @@ This processing step removes the amplitude offset of each trace individually. A 
 This script calculates the envelope of each trace in the 3D data cube.
 
 ## exchange_x_y.m
-If you have a left-handed coordinate system in your local coordinates, you can use this function to exchange x and y and thus make a right-handed coordinate system (Figure below). This is required for a Helmert coordinate transformation.
+If you have a left-handed coordinate system in your local coordinates, you can use this function to exchange x and y and thus make a right-handed coordinate system (Figure below). This is required for a Helmert coordinate transformation from local to global coordinates.
 
 ![exchangexy](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/coordsystem.png)
 
@@ -98,7 +98,7 @@ This script uses all data pixels for each sample slice of the 3D cube to interpo
 This script calculates the amplitude spectrum of the traces and the corresponding frequency vector and can be used in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
 
 ## normalize2D.m
-A variable coupling between the antenna and the ground and differences in the energy emitted by the transmitters can lead to vertical stripes along the profiles (Sandmeier 2020). Applying a normalization will reduce this effect because the amplitude of the traces will be adjusted. Every trace will be normalized separately by dividing the trace by the *qclip*-quantile of absolute amplitudes (e.g. if *qclip=0.98* (default value), 98 % of the amplitudes in the normalized traces will be below 1). 
+A variable coupling between the antenna and the ground and differences in the energy emitted by the transmitters can lead to vertical stripes along the profiles. Applying a normalization will reduce this effect because the amplitude of the traces will be adjusted. Every trace will be normalized separately by dividing the trace by the *qclip*-quantile of absolute amplitudes (e.g. if *qclip=0.98* (default value), 98 % of the amplitudes in the normalized traces will be below 1). 
 
 ## normalize3D.m
 This script normalizes all traces of a 3D block as described for 2D above.
@@ -131,10 +131,10 @@ Due to geometrical spreading the signal will lose energy as it travels through t
 
 
 ## t0corr_tresh.m
-This is a possible method for t0 correction. The user sets a certain value for an amplitude threshold and every trace will be cut when this value is reached the first time. If normalization is applied before this t0 correction the value has to be adjusted. To determine the value using Process_SingleProfile.m beforehand is beneficial.
+This is a possible method for t0 correction. The user sets a certain value for an amplitude threshold and every trace will be cut when this value is reached the first time. If normalization is applied before this t0 correction the value has to be adjusted. To determine the value using [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) beforehand is beneficial.
 
 ## t0correction.m
-For this correction the t0 time value has to be determined on a reference trace, which is also selectable during Check_t0.m. A cross-correlation between every trace and the reference trace will be calculated individually. The best correlation will be chosen to shift the trace and cut at t0.
+For this correction the t0 time value has to be determined on a reference trace, which is also selectable during [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#check_t0m). A cross-correlation between every trace and the reference trace will be calculated individually. The best correlation will be chosen to shift the trace and cut at t0.
 
 
 ## t0shift.m
@@ -142,7 +142,7 @@ This method just cuts all traces before t0, which has to be given by the user. T
 
 ## traceinterpolation.m
 The mean of absolute amplitudes of every trace will be calculated as well as the mean of the absolute amplitude of all traces. If the mean of a trace will be more than *maxfactor* times the mean of all traces or less than *1/minfactor* times the mean of all traces it is considered as a bad trace. If there is only one bad trace it will be replaced by the mean of the two neighbouring traces. If there are more than one bad trace next to each other the traces will be replaced by linear interpolation of the good traces bordering. Bad traces at the edge of a radargram will be substituted with the good trace next to it. *minfactor* and *maxfactor* have to be given by the user. The figure below shows the effect on a radargram using *minfactor=maxfactor=2*.
-> Note: For interpolation missing traces (NaN values), use interpolation.m instead.
+> Note: For interpolation missing traces (NaN values), use [interpolation.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#interpolationm) instead.
 
 ![traceinterpolation](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Traceinterpolation.png)
 
@@ -151,5 +151,5 @@ c) Traces with a mean of absolute amplitudes above or below a certain threshold 
 
 
 ## turnProfiles.m
-If profiles have been collected in zigzag-mode, it is nicer for visualization to have them all running in the same direction. This is achieved by using this script in Processing.m.
+If profiles have been collected in zigzag-mode, it is nicer for visualization to have them all running in the same direction. This is achieved by using this script in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
 
