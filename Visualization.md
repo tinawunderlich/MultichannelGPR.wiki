@@ -19,27 +19,27 @@ If you want to plot selected timeslices and radargrams together in 3D, you can u
 ![plot radargrams tsl](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Tsl_Radargrams_3D.png)
 
 ## plot_Timeslices.m
-If you want to plot existing timeslices (either raw or interpolated) you can use this script and select either the folder *Timeslices*, *Timeslices_proc*, *Timeslices/interpolated* or *Timeslices_proc/interpolated*. The same GUI as for make_Timeslices.m will appear.
+If you want to plot existing timeslices (either raw or interpolated) you can use this script and select either the folder *Timeslices*, *Timeslices_proc*, *Timeslices/interpolated* or *Timeslices_proc/interpolated*. The same GUI as for [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) will appear.
 
 ## ReadPlotLayerPicks.m
 Although the purposes and further processing of the layer picks will be quite differently for each case study, a script is provided as a basis for simple plotting. You can modify this script according to your needs.
 The picks are read and organized with corresponding colours. The different layers are then plotted as depth plots, plotted on the radargrams and interpolated in 3D and cut at specific depths/times.
 
 ## Save_Tsl_Figures.m
-If you have already created timeslices with make_Timeslices.m, you can use this script for saving of figures without using the GUI in make/plot_Timeslices. There is also the possibility to remove a small border around the area that might suffer from interpolation artifacts. In addition you can apply a 2D median filter to smooth the timeslices.
-Timeslices will be saved as georeferenced png that can be directly loaded into QGIS. 
+If you have already created timeslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm), you can use this script for saving of figures without using the GUI in make/plot_Timeslices. There is also the possibility to remove a small border around the area that might suffer from interpolation artifacts. In addition you can apply a 2D median filter to smooth the timeslices.
+Timeslices will be saved as georeferenced png that can be directly loaded into a GIS. 
 
 ## saveFigures.m
-This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-files. It does not provide processing steps, but has some options for colorscale and plot layout. In addition it saves a map where all profiles are indicated by arrows. It is also possible to export the radargrams as georeferenced PNGs, where t0 aligns with the profile coordinates and time/depth is perpendicular to it. These can be directly loaded into QGIS.
+This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-files. It does not provide processing steps, but has some options for colorscale and plot layout. In addition it saves a map where all profiles are indicated by arrows. It is also possible to export the radargrams as georeferenced PNGs, where t0 aligns with the profile coordinates and time/depth is perpendicular to it. These can be directly loaded into a GIS.
 
 ## saveFigures_vgrid.m
-This script saves the velocity models in *vgrid.mat* used for migration as *.png* or *.eps*-files. It is also possible to export the models as georeferenced PNGs, where t0 aligns with the profile coordinates and time is perpendicular to it. These can be directly loaded into QGIS.
+This script saves the velocity models in *vgrid.mat* used for migration as *.png* or *.eps*-files. It is also possible to export the models as georeferenced PNGs, where t0 aligns with the profile coordinates and time is perpendicular to it. These can be directly loaded into a GIS.
 
 ## saveProfileLocations.m
-With this script you can export a *shape*-file for direct import into QGIS with the locations of the profiles in *radargrams.mat*.
+With this script you can export a *shape*-file for direct import into a GIS with the locations of the profiles in *radargrams.mat*.
 
 ## Tsl_Radargrams.m
-When starting the script you have to choose a folder containing timeslices and a folder containing radargrams in the format *radargrams.mat* (and corresponding *.mat*-files). When the area has been rotated during Mala3D.m or Radargrams2bins.m and thus has local coordinates, the two plots will not be connected (see figure below, see also the coordinates at the axes of the timeslice-plot in comparison with the X,Y-coordinates of the radargram). 
+When starting the script you have to choose a folder containing timeslices and a folder containing radargrams in the format *radargrams.mat* (and corresponding *.mat*-files). When the area has been rotated during [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm) and thus has local coordinates, the two plots will not be connected (see figure below, see also the coordinates at the axes of the timeslice-plot in comparison with the X,Y-coordinates of the radargram). 
 
 ![radargramsTsl](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Tsl_Radargrams.png)
 
@@ -50,7 +50,9 @@ Above the radargram the coordinates (ProfileX,T) show the local coordinates of t
 
 ## View_3Dblock.m
 This script requires the folder *3D_Grid_R?*. The 3D blocks are read and displayed as a 3D cube, which can be rotated and sliced (see figure below).
-The only processing step provided here is to use a gain function. All other processing steps have to be either done during Mala3D.m or with Processing_3Dblocks.m.
+The only processing step provided here is to use a gain function. All other processing steps have to be either done during [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or with [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#processing_3dblocksm).
+> Note: During processing in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm) no interpolation is applied. Thus, it is advisable to interpolate the 3D block with [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#processing_3dblocksm) before using View_3Dblock.m.
+
 The location of the slices in all three directions can be either given by a number (only locations along the bins are allowed) or by moving the sliders. When *3D view* is activated you can rotate the block by the normal Matlab-tool. Otherwise the slices are displayed in 2D.
 You can also give a folder name for saving the currently displayed figure. The figure name is created automatically from the location of the sliders and the choice of view.
 
