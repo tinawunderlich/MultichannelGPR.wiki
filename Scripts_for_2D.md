@@ -104,7 +104,7 @@ The computer system has to be given at *platform* (1 Linux, 2 Mac, 3 Windows). N
 The script will check if the memory required for creating *radargrams.mat* is larger than the memory available. In this case the script will stop and the number of selected profiles or channels has to be reduced. Otherwise the script will continue with writing the data of the profiles and channels in *radargrams.mat*. Information on which profiles and channels are stored in there can be found in *radargrams.txt*. *x.mat* contains the x-coordinates for the traces along a channel for each channel of each profile in a cell, *global_coords.mat* contains the corresponding global coordinates of the traces, also in cells. *t.mat* is the time vector. The files will be stored in *profiles2mat/proc*.
 
 ## radargrams2sgy.m
-This script exports the radargrams created with [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or from another script in the *radargrams.mat* format to *.sgy*. These *.sgy*-files can be read into Kingdom Suite or other programs.
+This script exports the radargrams created with [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or from another script in the *radargrams.mat* format to *.sgy*. These *.sgy*-files can be read into [Kingdom Suite](https://github.com/tinawunderlich/MultichannelGPR/wiki/Import-of-3D-blocks-into-Kingdom-Suite) or other programs.
 
 ## Sort_Radargrams.m
 This script assumes parallel profiles over an area and sorts them from south to north (changing the order of radargrams in the file)
