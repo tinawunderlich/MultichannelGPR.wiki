@@ -3,14 +3,14 @@
 ![Logo](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Logo.png)
 (December 2023)
 
-# Introduction
+## Introduction
 
 MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental) and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
 > Note: The scripts have not been tested with Octave!
 
-# Getting started with MultichannelGPR
+## Getting started with MultichannelGPR
 
 1. Clone the repository: `git clone git@github.com:tinawunderlich/MultichannelGPR.git` or download a zip-file.
 1. You will now have a folder structure containing MATLAB scripts. The scripts are sorted in different folders and this folder structure has to be correct to ensure proper setting of paths in between the scripts.
@@ -19,7 +19,7 @@ MultichannelGPR is a collection of Matlab-Scripts for processing and visualizati
 1. Please make sure that your paths and file names do not contain any spaces.
 1. If you encounter problems, this might be caused by a variety of things, including "new" data formats that I have never tested (this can even be caused by different software versions when collecting data, a different mode of collection or another GPS/total station device). You can create a bug report or suggest new/improved features using issues.
 
-# System requirements
+## System requirements
 
 The scripts have only been tested with MATLAB, but some of them should also run under Octave. The runtime of the scripts is depending on several factors such as e.g. computer memory, number of channels and profiles, MATLAB version and length of profiles. Nevertheless, it is easily possible to run the program on a normal laptop (I used a Mac Book Pro with 2.7 GHz Intel Core i5, 8 GB RAM and MATLAB R2020b) for “standard” data sets. To improve runtime some parts of the processing have been parallelized using the Parallel Computing Toolbox, but this toolbox is optional (Figure below). This speeds up the computation significantly, especially on systems with several cores. Most of the scripts have also been tested with an older version of MATLAB (R2016a). If you experience problems, please also provide information about your MATLAB version and computer used.
 
@@ -28,10 +28,19 @@ The scripts have only been tested with MATLAB, but some of them should also run 
 *Used MATLAB version and required toolboxes. Toolboxes with certain=0 are optional.*
 
 
-# Data requirements and proposed standard workflows
+## Architecture of MultichannelGPR
+
+The connections between the scripts (blue ellipsoids) with input and output data
+(hexagons) is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given in the sections below.
+
+![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow.png)
+_Architecture of MultichannelGPR (blue ellipsoids are scripts, hexagons are datasets)_
+
+
+## Data requirements and proposed standard workflows
 You need GPR data from one of these equipments:
 
-## Mala MIRA
+### Mala MIRA
 **Mala MIRA data** used for this program is the one intended to be used for rSlicer (later named as “the rSlicer folder”). This data consists for every profile of
 1. a *.rad* file (ascii) with the general settings such as number of samples, time range and offsets of the antennas to the positioning device (prisma for total station or GPS antenna),
 2. a *.pos* file (ascii) with trace numbers and corresponding coordinates (of the positioning device), and
@@ -39,11 +48,7 @@ You need GPR data from one of these equipments:
 
 The main script of the program is called [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm), which loads these three data files for each profile, converts the raw data to *.mat* files, applies processing steps to the data and saves them as *.mat* files and then bins the data on a regular grid. If the area size is larger than handable by the computer, it can be divided into several rectangles.
 
-The connections between the scripts (blue ellipsoids) with input and output data
-(hexagons) is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given below.
-
-![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow.png)
-_Architecture of MultichannelGPR (blue ellipsoids are scripts, hexagons are datasets)_
+> Note: If you collected your data triggered by the survey wheel and with GPS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Export_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
 
 The proposed workflow for Mala MIRA data is following:
 
@@ -53,21 +58,21 @@ The proposed workflow for Mala MIRA data is following:
 
 Now you should have the binned 3D blocks of data and the processed radargrams. Depending on what your aim is and if you need additional processing steps applied on either the 3D-blocks or the radargrams you can use different scripts now. To have a first look at the data now, it is convenient to make timeslices using the script [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) and plot the timeslices together with the radargrams using [Tsl_Radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#Tsl_Radargramsm). To have a look at the binned 3D block from all directions use [View_3Dblock.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#View_3Dblockm).
 
-For further processing of the binned 3D blocks use [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Processing_3Dblocksm) and for generation of radargrams from the binned data (either along the binning grid or freely along straight lines) use can use [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm) or [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm).
+For further processing of the binned 3D blocks use [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Processing_3Dblocksm) and for generation of radargrams from the binned data (either along the binning grid or freely along straight lines) you can use [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm) or [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm).
 
 Radargrams in a specific format (created by [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm), [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm), sometimes [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Mala3Dm) or [profiles2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#profiles2radargramsm)) can be postprocessed using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#Processingm).
 
-If you have divided the area into several rectangles you can join these together using [Joining_Areas.m](Scripts_for_3D/Joining_Areas). Nevertheless, this is not needed for the previously mentioned scripts such as [make_Timeslices.m](Scripts_for_3D/make_Timeslices), because they use the data of the smaller rectangles and join them internally.
+If you have divided the area into several rectangles you can join these together using [Joining_Areas.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#joining_areasm). Nevertheless, this is not needed for the previously mentioned scripts such as [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm), because they use the data of the smaller rectangles and join them internally.
 
-The data is stored in a specific folder structure inside the rSlicer folder (Figure below).
+The data is stored in a specific folder structure inside the *rSlicer* folder (Figure below).
 
-Renaming of folders is possible, but might lead sometimes to errors and malfunctioning and should thus be used carefully. Folders that need to be named as they are: 3D_Grid_R*, profiles2mat, proc. 
+> Renaming of folders is possible, but might lead sometimes to errors and malfunctioning and should thus be used carefully. Folders that need to be named as they are: 3D_Grid_R*, profiles2mat, proc. 
 
 ![Ordnerstruktur](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Ordnerstruktur.png)
 
 _Folder structure contained in the rSlicer folder_
 
-## GSSI data
+### GSSI data
 **GSSI data** collected with SIR20, SIR3000, SIR30 and SIR4000 and using a variety of antennas (e.g. also DF antenna) can be loaded into MATLAB with DZT_Convert.m. This results in the general *.mat*-format required for MultichannelGPR (see here). 
 If coordinates were collected directly with a GPS or total station (files *.dzg and *.dzx), these files are also read and combined with the GPR data. 
 If the coordinates have not been recorded directly with the equipment and hand markers have been used, you can assign coordinates using Set_Coordinates.m. First, if mode=1 the radargrams are read and a file *_coordinates.txt (with * being the name of dzt-files) is exported. You can then open the txt-file and check for the correct number of markers. In the example file in the figure below all profiles should have 39 markers, i.e. Profile 1 is ok, in profile 2 one marker is missing and in profile 3 one marker has to be deleted.
@@ -79,13 +84,13 @@ Then, change to mode=3, in which the file with the correct coordinates will be r
 
 After conversion and assigning of coordinates, all scripts can be used for further processing and visualization, except of Mala3D.m. For a general workflow, please have a look at the figure above.
 
-## Sensors&Software Pulse EKKO
+### Sensors&Software Pulse EKKO
 You can import data measured with a **Pulse EKKO system** and a survey wheel using the script EKKO_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
-## Radarteam Cobra CDB
+### Radarteam Cobra CDB
 You can import data measured with a **Cobra CDB system** and a GPS using the script Radarteam_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
-## Other data
+### Other data
 The *.mat*-format for radargrams in MultichannelGPR is as follows and you can bring any GPR data in this format in order to use the functionality of the program. The basic data consists of four files: *global_coords.mat, radargrams.mat, t.mat* and *x.mat*.
 1. global_coords.mat contains 1 x n cells (with n=number of profiles*channels). In each cell you have a matrix of size ntr x 3 (with ntr=number of traces), which contains the coordinates of each trace (first column is Easting, second is Northing and third is the height).
 1. radargrams.mat contains 1 x n cells (with n=number of profiles*channels). In each cell you have a matrix of size ns x ntr (with  ntr=number of traces and ns=number of samples),  which contains the amplitude values.
