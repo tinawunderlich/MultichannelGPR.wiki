@@ -38,11 +38,10 @@ The scripts have only been tested with MATLAB, but some of them should also run 
 
 ## Architecture of MultichannelGPR
 
-The connections between the scripts (blue ellipsoids) with input and output data
-(hexagons) is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given in the sections below.
+The connections between the scripts (ellipsoids) with input and output data is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given in the sections below.
 
-![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow.png)
-_Architecture of MultichannelGPR (blue ellipsoids are scripts, hexagons are datasets)_
+![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow_neuDez2023.png)
+_Architecture of MultichannelGPR_
 
 
 ## Data requirements and proposed standard workflows
