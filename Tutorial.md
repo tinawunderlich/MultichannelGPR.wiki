@@ -1,5 +1,7 @@
 For testing MultichannelGPR you can use the dataset provided in the folder *TutorialData*. It contains 7 parallel profiles measured with a GSSI SIR4000 and a 400 MHz antenna over some pipes. Coordinates are provided for the start and end points of each profile and during measurement markers have been set every 1 m along the profile. Some points of the area have been measured with GPS in order to georeference the resulting figures for visualization in a GIS.
 
+## Importing the data and setting coordinates
+
 ### Step 1
 Open MATLAB and the script *Convert_DZT.m*. Almost all scripts have a similar structure: In the first part you can change some parameters and after the line with *DO NOT CHANGE FROM HERE ON* the calculations are performed. 
 
@@ -29,7 +31,65 @@ BILD 6
 
 Now, the script *Set_coordinates.m* reads your data, gets the markers, plots the figures again and exports a table with the profile coordinates and markers. It is named *Pipes_coordinates.txt* and is located in your *mat-folder*.
 
+When you open this *txt*-file, you can see all your profiles, the coordinates of start end end points (all zero at the moment) and the number of markers in the last column. When you have a look at the protocol sheet you can see that all profiles were measured between x=0m and x=15m, thus they should all have 16 markers. But in the *txt*-file, profile number 4 has only 15 markers. One marker was not set during the measurement. Close the *txt*-file.
+
 BILD 7
 
-When you open this *txt*-file, you can see all your profiles, the coordinates of start end end points (all zero at the moment) and the number of markers in the last column. When you have a look at the protocol sheet you can see that all profiles were measured between x=0m and x=15m, thus they should all have 16 markers.
+### Step 3
+
+Now in the script *Set_coordinates.m* set `mode=2` and `mode2_options=[4 1]`. This will read in profile 4 and you can add one marker by clicking with the mouse.
+
+BILD 9
+
+### Step 4
+
+Now open the file *Pipes_coordinates.txt* again. The number of markers is now 16 for all profiles. Using the protocol sheet you can now edit the coordinates of each profile. It does not matter how many digits your numbers have.
+
+BILD 10
+
+In the script *Set_coordinates.m* now change to `mode=3` and run it. The coordinates from the *txt*-file will be applied to the data. The option` dx=0.02` creates a constant trace distance of 2 cm during setting of coordinates. You now have a new folder inside the *mat*-folder which is named *setCoords* containing your data with coordinates. 
+
+BILD 11
+
+For checking, you can also open the variable *global_coords* in MATLAB, which contains 7 cells with the coordinates of your 7 profiles. For example *global_coords{2}* contains the x and y coordinates for each trace of profile 2 with 2 cm trace distance.
+
+BILD 12
+
+## Processing
+
+### Step 5
+
+Open the script *Process_SingleProfile.m* and run it (you can ignore the only parameter UTMZone=32). A dialog box will appear and you have to select the *setCoords*-folder. After the data is read, a GUI will appear (For Windows users: If the figure is too large for your monitor, you can double-click on the figure title to adjust it to your screen size).
+
+BILD 13
+
+You can adjust the size of the radargram with *Aspect ratio=1/15* and you can also have a look at the other profiles by selecting another profile in the box. To increase the visibility, you can set the color scale to 3%, which sets the highest 3% of the amplitude values to black and the lowest 3% of the amplitude values to white.
+
+Then you can select one ore several processing steps by activating the boxes. They will be saved in the *Processing steps*-box in the same order as you activated them. Some steps require additional parameters that you can change after activation.
+
+When you press *Apply* the processing steps will be applied from top to bottom in the list and the result is shown. You can now optimize the processing by changing parameters, adding or deleting functions or changing the order by drag-and-drop in the list. To see the effect of your changes, again press *Apply*.
+
+BILD 14
+
+When you are happy with the result, you can save the settings by pressing *Save settings*. This will create a *txt*-file named *settings.txt* in the *setCoords*-folder. Close the GUI. 
+
+> Note: No processed data will be saved with this script! This is just for finding the best processing steps and parameters.
+
+You can now open the file *settings.txt* in a text editor. Each line starting with *do_...* represents one processing step and the number (>0) at the end of the line gives the order in which the processing steps are applied. If this number is 0, this step is not used. The lines directly after the *do_...*-lines are the parameters associated with the processing steps.
+
+BILD 15
+
+### Step 6
+
+Open the script *Processing.m*. This is now using the file *settings.txt* for processing of your data. The parameter `numbers=[]` tells the script to use all profiles (if you want to check if everything is ok and do the processing for a single profile only, you can also give the profile number here, e.g. `numbers=5` or a range of profiles, e.g. `numbers=2:6`). If you have not used the script *Process_SingleProfile.m* before (and thus do not have the *settings.txt*-file), this script will create a default *settings.txt*. Then run the script and give the *setCoords*-folder when asked for data.
+
+BILD 16
+
+When you activated the `plotflag=1`, figures will appear showing you the raw data on top and the processed data in the bottom. The processed data is save in the folder *processed*.
+
+BILD 17
+
+### Step 7
+
+Until now you only have local coordinates. When you also measured some points in your local coordinate system with a GPS, you can now apply a coordinate transformation. For this you need to create a *txt*-file named e.g. *coordtrans.txt* (and saved in the *processed* folder).
 
