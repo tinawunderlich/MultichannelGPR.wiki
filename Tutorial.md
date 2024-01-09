@@ -91,5 +91,44 @@ BILD 17
 
 ### Step 7
 
-Until now you only have local coordinates. When you also measured some points in your local coordinate system with a GPS, you can now apply a coordinate transformation. For this you need to create a *txt*-file named e.g. *coordtrans.txt* (and saved in the *processed* folder).
+Until now you only have local coordinates. When you also measured some points in your local coordinate system with a GPS (see Protocol), you can now apply a coordinate transformation. For this you need to create a *txt*-file named e.g. *coordtrans.txt* (and saved in the *processed* folder). The first two column conatin the local coordinates of (at least) two points and the last two columns the UTM coordinates.
+
+BILD 18
+
+### Step 8
+
+Now run the script *Processing.m* again, but select the *processed*-folder. This does not contain any *settings.txt*-file and thus will create a default one. Open this file with a text editor. Deactivate all processing steps, but activate *do_helmertTransformation* as step 1 and give the correct name of the *coordtrans.txt*-file.
+
+BILD 19
+
+Now run *Processing.m* again. It will apply a coordinate transformation to your data. You can also check the result when you have a look at the variable *global_coords* again.
+
+## Creating timeslices
+
+### Step 9
+
+Now open the script *Radargrams2bins.m*. It will take the processed radargrams and bin them onto a regular raster. You can specify the grid cell size with `dx=0.1`. For saving memory the area can be rotated so that less cells are needed (`rotate_area=1`). This will result again in a new coordinate transformation into local coordinates (but these have nothing to do with the local coordinates that you set in the beginning!).
+Run the script and select the second *processed* folder (the one containing the data in UTM coordinates).
+
+BILD 20
+
+This results in a new folder named *3D_Grid_R1*. The "1" in the name stands for just one rectangle. If the area is larger, it might be separated into several rectangles and one folder for each rectangle will be created.
+
+BILD 21
+
+### Step 10
+
+Open the script *make_Timeslices.m*. Give the number of rectangles that you want to use (`rectangles=1` here) and the other parameters as in the figure below. As a rule of thumb, the `dx_tsl=0.05` should be half of the grid spacing that you gave in *Radargrams2bins.m*. As the profile spacing in this example is relatively large, you should set `nn_radius=2`. Run the script and select the second *processed*-folder (= the folder containing the *3D_Grid_R?*-folder).
+
+BILD 22
+
+A GUI will appear showing the timeslices in the rotated local coordinate system. You can select a different color scale and use the slider to go through the different timeslices.
+
+BIDL 23
+
+When you activate *Display area in world coordinates (e.g. UTM)* the area will be rotated back and displayed in UTM coordinates.
+
+BILD 24
+
+
 
