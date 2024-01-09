@@ -22,6 +22,7 @@ What MultichannelGPR **is not**:
 
 1. Clone the repository: `git clone git@github.com:tinawunderlich/MultichannelGPR.git` or download a zip-file.
 1. You will now have a folder structure containing MATLAB scripts. The scripts are sorted in different folders and this folder structure has to be correct to ensure proper setting of paths in between the scripts.
+1. For getting started you can use the [Tutorial](https://github.com/tinawunderlich/MultichannelGPR/wiki/Tutorial) for a step-by-step workflow with a test dataset.
 1. When running a script and a message occurs saying "File xy.m is not found in the current folder or on the MATLAB path", please choose "Change folder".
 1. For the general workflow for your specific data, have a look below. 
 1. Please make sure that your paths and file names do not contain any spaces.
