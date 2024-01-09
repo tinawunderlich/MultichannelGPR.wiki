@@ -130,5 +130,54 @@ When you activate *Display area in world coordinates (e.g. UTM)* the area will b
 
 BILD 24
 
+Close the GUI. The timeslices will be saved not-interpolated in the folder *Timeslices* and interpolated in the folder *interpolated* inside the *Timeslices*-folder.
 
+## Velocity analysis
 
+### Step 11
+
+Open the script *Velocity_2D.m* and run it. Select the second *processed*-folder. A GUI will appear in which you can change the color scale, deactivate the gain (because we applied already one during processing), adjust the aspect ratio and show different profiles.
+
+BILD 25
+
+When you click on *Make new v-pick* you can select the apex of one hyperbola and a red hyperobla will be plotted in the radargram with the default velocity of 10 cm/ns. You can now adjust the velocity with the slider until the red hyperbola matches the radargram. When you are happy, press *Save current velocity*. This will save the velocity at this point in a *txt*-file and the hyperbola will be plotted in yellow. You can add futher hyperbola again by pressing *Make new v-pick*. All velocities will be saved in a single file called *Velocity_picks.txt*.
+
+BILD 26
+
+## Exporting data for a GIS
+
+### Step 12
+
+We will now export the radargrams as georeferenced *png*-files (= radargram image as *png*-file and corresponding *pgw*-file for the coordinates) using the script *saveFigures.m*. This will export the radargrams as "normal" *png/eps*-files with axes and if `save_georef=1` also as georeferenced *png*. If you have the Mapping toolbox installed, you can also export a *shape*-file with the locations of the profiles when `save_shape=1`. Run the script and select the second *processed*-folder.
+
+BILD 27
+
+Now you have a new *Figures* folder containing the "normal" images and a *georef* folder with the georeferenced *png*. The *Figures* folder there is also the *shape*-file with the profile locations. You can import the radargrams by dragging the *png* into a GIS.
+
+BILD 28
+
+The red lines of the *shape*-file indicate the location of profiles. The radargrams are plotted with t=0ns along their location.
+
+BILD 29
+
+### Step 13
+
+You can also save the timeslices as georeferenced *png* with *Save_Tsl_Figures.m*. Sometimes you will have interpolation artifacts around the borders of the area, which you can remove in this step with `removeBorder=1`. Run the script and give the *interpolated* folder inside the *Timeslices* folder.
+
+BILD 30
+
+You will get a new folder *georef* inside the *interpolated* folder containing the *png/pgw*-files of the timeslices.
+
+BILD 31
+
+Again, you can import them by dragging into a GIS.
+
+BILD 32
+
+## Visualization
+
+## Step 14
+
+You can also visualize the radargrams and timeslices together in MATLAB. Open *Tsl_Radargrams.m* and set `timedepth=1` (indicating that the data is in time domain). Run the script and select for "radargrams" the second *processed* folder and for "Timeslices" the interpolated timeslices. A GUI will appear showing the timeslices and radargrams. Activate *Apply coord. transf. to radargrams* and select the *3D_Grid_R1*-folder when asked for a coordinate transformation file (this is related to the rotation of the area during binnng). Then, when you move the mouse inside the radargram a cross will appear at the same position in the timeslices for comparison.
+
+BILD 33
