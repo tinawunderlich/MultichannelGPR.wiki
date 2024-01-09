@@ -29,11 +29,12 @@ What MultichannelGPR **is not**:
 
 ## System requirements
 
-The scripts have only been tested with MATLAB, but some of them should also run under Octave. The runtime of the scripts is depending on several factors such as e.g. computer memory, number of channels and profiles, MATLAB version and length of profiles. Nevertheless, it is easily possible to run the program on a normal laptop (I used a Mac Book Pro with 2.7 GHz Intel Core i5, 8 GB RAM and MATLAB R2020b) for “standard” data sets. To improve runtime some parts of the processing have been parallelized using the Parallel Computing Toolbox, but this toolbox is optional (Figure below). This speeds up the computation significantly, especially on systems with several cores. Most of the scripts have also been tested with an older version of MATLAB (R2016a). If you experience problems, please also provide information about your MATLAB version and computer used.
+The scripts have only been tested with MATLAB, but some of them should also run under Octave. The runtime of the scripts is depending on several factors such as e.g. computer memory, number of channels and profiles, MATLAB version and length of profiles. Nevertheless, it is easily possible to run the program on a normal laptop (I used a Mac Book Pro with 2.7 GHz Intel Core i5, 8 GB RAM and MATLAB R2020b) for “standard” data sets. To improve runtime some parts of the processing have been parallelized using the Parallel Computing Toolbox, but this toolbox is optional. This speeds up the computation significantly, especially on systems with several cores. Most of the scripts have also been tested with an older version of MATLAB (R2016a). If you experience problems, please also provide information about your MATLAB version and computer used.
 
-![System requirements](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/SystemRequierements.png)
+Required optional toolboxes:
+- Parallel Computing Toolbox (optional)
+- Mapping Toolbox (used in saveProfileLocations.m, and optionally in saveFigures.m and Sort_Radargrams.m)
 
-*Used MATLAB version and required toolboxes. Toolboxes with certain=0 are optional.*
 
 
 ## Architecture of MultichannelGPR
