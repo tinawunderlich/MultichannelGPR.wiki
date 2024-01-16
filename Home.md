@@ -106,3 +106,7 @@ The *.mat*-format for radargrams in MultichannelGPR is as follows and you can br
 1. t.mat is a vector of size 1 x ns (with ns=number of samples) containing the time vector in nanoseconds.
 1. x.mat contains 1 x n cells (with n=number of profiles*channels). In each cell you have a vector of size 1 x ntr (with ntr=number of traces), which contains the local coordinate along the profile, thus starting at 0 m and continuing until the length of the profile. 
 
+## How to cite
+If you use this program in your work, please cite it as:
+
+Wunderlich, T. (2021): MultichannelGPR – A New MATLAB-Tool for the Processing of GPR Data. ArcheoSciences, 45-1, 279-283. doi: https://doi.org/10.4000/archeosciences.10100
