@@ -30,7 +30,7 @@ If you have already created timeslices with [make_Timeslices.m](https://github.c
 Timeslices will be saved as georeferenced png that can be directly loaded into a GIS. 
 
 ## saveFigures.m
-This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-files. It does not provide processing steps, but has some options for colorscale and plot layout. In addition it saves a map where all profiles are indicated by arrows. It is also possible to export the radargrams as georeferenced PNGs, where t0 aligns with the profile coordinates and time/depth is perpendicular to it. These can be directly loaded into a GIS.
+This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-files. It does not provide processing steps, but has some options for colorscale and plot layout. If some picks have been made with [LayerPicking.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#layerpickingm), you can also plot them in the figures. In addition it saves a map where all profiles are indicated by arrows. It is also possible to export the radargrams as georeferenced PNGs, where t0 aligns with the profile coordinates and time/depth is perpendicular to it. These can be directly loaded into a GIS.
 
 ## saveFigures_vgrid.m
 This script saves the velocity models in *vgrid.mat* used for migration as *.png* or *.eps*-files. It is also possible to export the models as georeferenced PNGs, where t0 aligns with the profile coordinates and time is perpendicular to it. These can be directly loaded into a GIS.
