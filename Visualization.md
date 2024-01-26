@@ -13,6 +13,8 @@ You can either delete one line by clicking on it or you can delete all picks in 
 
 You can save all picks in a *.txt*-file by pressing *Save all picks* in part b). This *.txt*-file can also be loaded again with *Load picks*. Thus, it is easy to stop picking and continuing later. If you want to change the colour of a layer, you can change the corresponding RGB values in the *.txt*-file and load it again.
 
+If you have very long profiles they will not be displayed completely, depending on your chosen aspect ratio. The scrollbars of both plots j) and k) are connected as default, but individual scrolling can be enabled by unticking box l).
+
 ## Plot_Radargrams_Timeslices_3D.m
 If you want to plot selected timeslices and radargrams together in 3D, you can use this script. The resulting figure can be rotated with the mouse.
 
