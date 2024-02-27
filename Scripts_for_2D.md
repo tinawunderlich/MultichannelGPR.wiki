@@ -59,6 +59,11 @@ For the velocity model you have different options:
 For the topography you can either use the topography already incorporated in *global_coords.mat*, or you can provide the topography along the profiles in a *.txt*-file. When you provide a *.txt*-file, the (smoothed) topography will also be saved in *global_coords.mat*.
 There is also an option for smoothing the topography along the radargram, which is highly recommended!
 The resulting files are *vgrid.mat* and *topo.mat*. Both contain 1 x n cells (with n=number of radargrams). In *vgrid.mat* each cell contains a matrix of size ns x ntr (with ns=number of samples and ntr=number of traces) with the velocities for each sample/trace in m/ns. In *topo.mat* each cell contains a matrix of size ntr x 1 with the heights of each trace in m.
+
+The script will also display the recommended zmin and zmax values for the migration, which you can set in settings.txt when using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm). For this purpose it determines the maxtopo, mintopo and maxdepth for all profiles and creates "nice" (rounded) numbers for zmin and zmax.
+
+![zmin and zmax](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/topo_minzMaxz.png)
+
 The workflow for processing, preparation of migration files and migration for data in *radargrams.mat*-format is shown in the figure below.
 > Note: Please take care that your data has a constant trace spacing if you want to perform a migration. You can use [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) to make a constant trace spacing. This has to be done before preparing your *vgrid.mat* and *topo.mat* files.
 
