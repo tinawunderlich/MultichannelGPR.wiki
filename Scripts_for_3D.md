@@ -76,9 +76,9 @@ The file *settings.txt* (Figure below) in the *rSlicer*-folder is read, in which
 
 ![Mala3d settings](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Settings.png)
 
-_File ‘settings.txt’ in the rSlicer-folder. Numbers behind the names of the processing steps define the order of application (i.e. first: remove amplitude offset, second: do channelshift,…). If this number is zero, the step will not be applied._
+_File ‘settings.txt’ in the rSlicer-folder. Numbers behind the names of the processing steps define the order of application (i.e. first: remove amplitude offset, second: constant trace distance,…). If this number is zero, the step will not be applied._
 
-Processed profiles will be saved in the folder *proc* found in *profiles2mat*. Profile number, sampling interval, number of samples, number of channels and number of traces per channel are stored in columns in *profileinfo.mat*. The folder will also contain a figure of the effects of the applied processing steps on the traces.
+Processed profiles will be saved in the folder *proc* found in *profiles2mat*. Profile number, sampling interval, number of samples, number of channels and number of traces per channel are stored in columns in *profileinfo.mat*. The coordinates and further information is stored in *profiles2mat/?_info_proc.txt*. The folder will also contain a figure of the effects of the applied processing steps on the traces.
 If *rotate_area=1*, the area is automatically rotated by an angle between -45° and 45° to obtain the minimum matrix size of the area. The complete area is displayed (Figure below). If *nofig=1*, no figures will be shown (this option is useful for remote use on a server without grafical user interface). Some information about the configuration is saved in *configuration.txt*. This file is later updated with information on the number of chosen rectangles and the overlapping border, the number of rectangles with data, bin size, the rotation of the area and the shift of the coordinate system.
 
 ![Mala3d area](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Flaechenplot.png)
