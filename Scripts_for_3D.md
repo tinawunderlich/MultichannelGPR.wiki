@@ -42,7 +42,7 @@ You have two possibilities for selecting radargrams:
 This script is used to create timeslices from binned data from *3D_Grid_R?*-folders (with ? being the numbers of rectangles given at *rectangles*). If *proc=1* processed data from *rSlicerfolder/3D_Grid_R?/processed* folder is used (created with [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#processing_3dblocksm)).
 Required files are those stored in the *3D_Grid_R?*-folders.
 The user has to give some values to determine start (*t_start*) and end (*t_end*) of the time vector in which the data is transformed in timeslices and the thickness (*thick*) of each timeslice. Furthermore the spacing of the bins of the timeslices (should be <= *dx* of binning of data cube) (*dx_tsl [m]*) has to be given as well as *nn_radius [bins]* which closes gaps of the given width by interpolation.
-Note: If *dx_tsl* is too big the timeslice will look like a mesh due to the plotting method (for increased speed). Nevertheless, the georeferenced images that are later saved are not affected and will look normal.
+Note: For very small areas or if *dx_tsl* is too big the timeslice will look like a mesh due to the plotting method (for increased speed). Nevertheless, the georeferenced images that are later saved are not affected and will look normal.
 There are four options available for creating the timeslices:
 * sum absolute amplitudes
 * rms of absolute amplitudes
@@ -62,6 +62,9 @@ d)	Ticking this box will change the displayed coordinates from the local coordin
 e)	The topography of the area will be displayed when this box is ticked.
 f)	Pressing the upper save button will only save the currently displayed timeslice as georeferenced Tsl_*_**.png and Tsl_*_**.pgw (with * being ‘local’ if d) is not selected, ‘global’ otherwise; ** being the time range e.g. 0-5ns) for GIS usage and as TslFigure_*_**.png with axes and title for quick display. Pressing the lower save button will save all timeslices as the three files described previously in the coordinate system selected in part d). This does not include topography. For saving the topography as figure the upper save button has to be used while the topography is shown in part a). You can also save the timeslices as figures without the GUI using [Save_Tsl_Figures.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#save_tsl_figuresm).
 
+When creating timeslices you have several options, also depending on your data (see next figure). If you have non-migrated data in time domain, you can create timeslices in a horizontal way parallel to t=0 (in a) this is shown for t_start = 0 ns, t_end = 32 ns and thick = 2 ns). For topography corrected/migrated data you have two options: horizontal slices in certain depths or slices following the topography. The creation of horizontal slices is shown in b) for t_start = 0 m (this is the top of the radargram images), t_end = 3.2 m and thick = 0.2 m; the creation of slices following the topography in c) for t_start = 0 m (this is the ground surface), t_end = 1.5 m and thick = 0.5 m.
+
+![Options for creation of timeslices](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/make_TslOptions.png)
 
 ## Mala3D.m
 Required files are *.rd3* (data file) with all channels in one file, *.rad* (header file) and *.pos* (positioning file) (=*rSlicer* folder) as well as a file for processing (e.g. *settings.txt*). The computer system has to be given at *platform* (1 Linux, 2 Mac, 3 Windows).
