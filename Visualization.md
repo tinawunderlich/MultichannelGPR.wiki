@@ -41,14 +41,22 @@ This script saves the velocity models in *vgrid.mat* used for migration as *.png
 With this script you can export a *shape*-file for direct import into a GIS with the locations of the profiles in *radargrams.mat*.
 
 ## Tsl_Radargrams.m
-When starting the script you have to choose a folder containing timeslices and a folder containing radargrams in the format *radargrams.mat* (and corresponding *.mat*-files). When the area has been rotated during [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm) and thus has local coordinates, the two plots will not be connected (see figure below, see also the coordinates at the axes of the timeslice-plot in comparison with the X,Y-coordinates of the radargram). 
+When starting the script you have to choose a folder containing timeslices and a folder containing radargrams in the format *radargrams.mat* (and corresponding *.mat*-files). When the area has been rotated during [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm) and thus has local coordinates, the two plots (timeslices in a) and radargrams in b)) will be connected using the *coordtrans.mat* file in the Timeslices-folder by internally transforming the radargrams in the same local coordinate system as the timeslices.
 
-![radargramsTsl](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Tsl_Radargrams.png)
+![radargramsTsl](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Tsl_Radargrams_new.png)
 
-Above the radargram the coordinates (ProfileX,T) show the local coordinates of the mouse cursor inside the radargram (corresponding to the displayed axes). The (X,Y)-coordinates show the current global coordinates. In order to connect the two displays you can activate the checkbox *Apply coordinate transformation* to radargrams, which allows you to choose a folder containing the file *coordtrans.mat*. Now the (X,Y)-coordinates of the radargram changed to local coordinates (corresponding to the rotated area) and if you move with the cursor in the radargram you will see a red cross moving in the timeslices at the same position (see figure below).
+Above the radargram (b) the coordinates (ProfileX,T) show the local coordinates of the mouse cursor inside the radargram (corresponding to the displayed axes). The (X,Y)-coordinates show the current global coordinates (or local coordinates if connected with the timeslices = box i) is active). If the checkbox *Apply coordinate transformation* (i) is active, you can move with the cursor in the radargram and you will see a blue cross moving in the timeslices at the same position. In addition, the time/depth range of the current time/depthslice is shown in the radargram as red lines. This range is also shown as numbers in c), where you can also change the zoom factor of the timeslices plot. 
+
+> The different timeslices are changed just by moving with the mouse in the radargram to different times/depths.
+
+You can make some basic settings about the colorscale (d), the aspect ratio of the radargrams (f) and about the layout of the GUI (h). You can also choose a different profile from the radargrams (g) or plot them with wiggles instead of the grayscale images (e). 
+
+> The wiggle option is only available for time-domain radargrams and is only recommended for very short profiles!
+
+If you want to have a look at the location of all profiles in the timeslices, you can activate checkbox j). When you have depth-domain data you and horizontal depthslices, you can change the displayed depthscale from absolute depths to relative (k). For the difference between absolute and reative depths, please have a look at the figure in [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm).
+
 > Processing is not provided with this script, so use already processed timeslices and radargrams.
 
-![radargramsTsl2](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Tsl_Radargrams2.png)
 
 ## View_3Dblock.m
 This script requires the folder *3D_Grid_R?*. The 3D blocks are read and displayed as a 3D cube, which can be rotated and sliced (see figure below).
