@@ -9,6 +9,8 @@ In this script you have two possibilities to choose radargrams:
 
 The GUI below will be displayed. On the left hand side you can select the displayed profile and channel (b) and make some basic settings about the maximum time range (c), aspect ratio (d), gain (e) and colorscale (f). If the radargram (a) is longer than the screen, you can use the scrollbar. 
 
+> For Windows/Linux users: Probably you will not see the scrollbar below the plot. You can also scroll by moving the mouse inside the panel and press the left/right arrow keys on your keyboard.
+
 ![v](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Velocity2d_new.png)
 
 You can add a hyperbola by clicking on *Make new v-pick* (g) and selecting the apex in the radargram. You can use the slider (i) to adjust the velocity and optionally use the edit field (k) for changing the length of the hyperbola. If you are satisfied with the visual correlation you can click on *Save current velocity* (l), which saves the location and velocity of this hyperbola in a file (*Velocity_picks.txt*) and changes the color of the hyperbola to yellow. If this file already exists, the new velocity will be appended. If you are unhappy with your pick (and you did not save it), you can just make a new v-pick (g) and the old (red) hyperbola will disappear. 
