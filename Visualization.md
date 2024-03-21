@@ -15,6 +15,8 @@ You can save all picks in a *.txt*-file by pressing *Save all picks* in part b).
 
 If you have very long profiles they will not be displayed completely, depending on your chosen aspect ratio. The scrollbars of both plots j) and k) are connected as default, but individual scrolling can be enabled by unticking box l).
 
+> For Windows/Linux users: Probably you will not see the scrollbars below the plots. You can also scroll by moving the mouse inside the panel that you want to move and press the left/right arrow keys on your keyboard.
+
 ## Plot_Radargrams_Timeslices_3D.m
 If you want to plot selected timeslices and radargrams together in 3D, you can use this script. The resulting figure can be rotated with the mouse.
 
@@ -56,6 +58,8 @@ You can make some basic settings about the colorscale (d), the aspect ratio of t
 If you want to have a look at the location of all profiles in the timeslices, you can activate checkbox j). When you have depth-domain data you and horizontal depthslices, you can change the displayed depthscale from absolute depths to relative (k). For the difference between absolute and reative depths, please have a look at the figure in [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm).
 
 > Processing is not provided with this script, so use already processed timeslices and radargrams.
+
+> For Windows/Linux users: Probably you will not see the scrollbars below or on the left side of the plots. You can also scroll by moving the mouse inside the panel that you want to move and press the left/right/up/down arrow keys on your keyboard.
 
 
 ## View_3Dblock.m
