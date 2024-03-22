@@ -25,6 +25,16 @@ If you want to plot selected timeslices and radargrams together in 3D, you can u
 ## plot_Timeslices.m
 If you want to plot existing timeslices (either raw or interpolated) you can use this script and select either the folder *Timeslices*, *Timeslices_proc*, *Timeslices/interpolated* or *Timeslices_proc/interpolated*. The same GUI as for [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) will appear.
 
+## Radargrams_Map.m
+If you want to have a look at your radargrams and do not have timeslices available, you can use this script. If you move the mouse inside the radargram, a black cross will move in the overview map along the chosen profile (red). You can also scroll through long radargrams.
+
+> For Windows/Linux users: Probably you will not see the scrollbars below and next to the plots. You can also scroll by moving the mouse inside the panel that you want to move and press the left/right/up/down arrow keys on your keyboard.
+
+For further explanation on the options, please have a look at [Tsl_Radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#tsl_radargramsm).
+
+![plot radargrams map](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Map_Radargrams.png)
+
+
 ## ReadPlotLayerPicks.m
 Although the purposes and further processing of the layer picks will be quite differently for each case study, a script is provided as a basis for simple plotting. You can modify this script according to your needs.
 The picks are read and organized with corresponding colours. The different layers are then plotted as depth plots, plotted on the radargrams and interpolated in 3D and cut at specific depths/times.
