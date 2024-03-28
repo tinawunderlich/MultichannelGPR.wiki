@@ -25,6 +25,15 @@ If you want to plot selected timeslices and radargrams together in 3D, you can u
 ## plot_Timeslices.m
 If you want to plot existing timeslices (either raw or interpolated) you can use this script and select either the folder *Timeslices*, *Timeslices_proc*, *Timeslices/interpolated* or *Timeslices_proc/interpolated*. The same GUI as for [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) will appear.
 
+## PondViewer.m
+This GUI is another possibility for comparing horizontal slices with radargrams. The special thing about it is the use of "PondView", which was proposed by [Grasmueck and Viggiano (2018)](https://ieeexplore.ieee.org/document/8441634). It offers the possibility to differentiate in one thickslice between different depths of objects. It is done (1) by thresholding the absolute amplitudes in each sample slice (=horizontal slice of one sample thickness) and using this threshold as transparency control, and (2) by fusing several of these sample slices plotted in colours from yellow (top) over green to blue (bottom). This gives the impression of "looking into a pond" and therefore the name.
+
+The GUI is similar to [Radargrams_Map.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#radargrams_mapm) and [Tsl_Radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#tsl_radargramsm) including control on the zoom of the slices (c), colorscale (g), aspectratio (h) and number (i) of the radargrams, as well as two layouts (j). You can control the thickslices by setting the starting time/depth (d), thickness (e) and threshold (f) for the slices. Slices are created at every half thickness and you can move through the different slices by moving the mouse inside the radargram. You can also save the thickslices when pressing (k).
+
+In the example below the green lines are pipes on top of the thickslice and the blue one a pipe below running in different direction.
+
+![PondViewer](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/PondView.png)
+
 ## Radargrams_Map.m
 If you want to have a look at your radargrams and do not have timeslices available, you can use this script. If you move the mouse inside the radargram, a black cross will move in the overview map along the chosen profile (red). You can also scroll through long radargrams.
 
