@@ -7,7 +7,7 @@ For testing MultichannelGPR you can use the dataset provided in the folder *Tuto
 ### Step 1
 Open MATLAB and the script *Convert_DZT.m*. Almost all scripts have a similar structure: In the first part you can change some parameters and after the line with *DO NOT CHANGE FROM HERE ON* the calculations are performed. 
 
-For our data at hand we need to set the parameter `app='SIR4000'`. `dataplot=1` will display the read in data just to see if everything is ok. The following lines are for data collection with a GPS and for us the parameter `export2mat=1` needs to be set. This saves the data in the required *.mat* format for use with MultichannelGPR.
+For our data at hand we need to set the parameter `app='SIR4000'`. `dataplot=1` will display the read in data just to see if everything is ok. Especially check if offsetGPS_x/y and h_GPS (not in the screenshot) are set to zero. The following lines are for data collection with a GPS and for us the parameter `export2mat=1` needs to be set. This saves the data in the required *.mat* format for use with MultichannelGPR.
 
 ![2](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/2_DZT_Convert.png)
 
