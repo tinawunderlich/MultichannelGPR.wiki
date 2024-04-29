@@ -1,5 +1,5 @@
 ## Bin_MalaProc.m
-This script takes the processed profiles from [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#malaprocessingm) and bins them onto a regular grid. This corresponds to the second part of [Mala3d.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is recommended for a large number of long profiles.
+This script takes the processed profiles from [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#malaprocessingm) and bins them onto a regular grid. This corresponds to the second part of [Mala3d.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is recommended for a large number of long profiles. The data is saved as single precision numbers for reducing data volume.
 
 ## Bins2radargrams.m
 
