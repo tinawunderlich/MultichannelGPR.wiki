@@ -46,6 +46,9 @@ Sometimes you can have two different datasets in the required *.mat*-format, but
 ## make_constant_dz.m
 This is a script for making a new depth vector with constant *dz* and adjusting the radargrams: When you applied topomigration with given *zmin/zmax* but different velocity models for each profile, the radargrams will all have different *dz* and thus different lengths. With this script the depth vector and radargrams are interpolated onto a unique depth vector with constant *dz*.
 
+## MalaProcessing.m
+This script reads the Mala MIRA raw data files and applies processing on the profiles. This corresponds to the first part of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is especially recommended for a large number of long profiles. The next step afterwards is the binning using [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#bin_malaprocm).
+
 ## prepareMigrationFiles.m
 For the migrations in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration). You can either create them manually in the correct format or use this script.
 For the velocity model you have different options:
