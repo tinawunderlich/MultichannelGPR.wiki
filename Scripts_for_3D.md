@@ -1,3 +1,6 @@
+## Bin_MalaProc.m
+This script takes the processed profiles from [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#malaprocessingm) and bins them onto a regular grid. This corresponds to the second part of [Mala3d.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is recommended for a large number of long profiles.
+
 ## Bins2radargrams.m
 
 This script is used to create radargrams along bins from 3D binned data from *3D_Grid_R?* folders in one data file *radargrams.mat*. If *proc=1*, processed data from */3D_Grid_R?/processed*-folder is used.
@@ -17,6 +20,9 @@ coordinates.
 * *t.mat*: corresponding time vector [ns]
 
 Files are saved in folder *Radargrams_bins*. If processed data has been used for creating radargrams the data is saved in folder *Radargrams_bins_proc*.
+
+## interpolate_Timeslices.m
+if you created timeslices/depthslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) and set wrong interpolation parameters, you can re-interpolate the timeslices in the *Timeslices/interpolated*-folder using this script (without creating the timeslices again, which can be quite time consuming).
 
 ## Joining_Adjusting_Tsl.m
 If data is measured on several days and the coupling between the measurements changed, e.g. due to rain, the timeslices can look heterogeneous. To adjust the timeslices, the data from the two days need to be processed individually by [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) first and stored in two folders (e.g. day1, day2). Then the script [Joining_Adjusting_Tsl.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#joining_adjusting_tslm) reads the timeslices from the two folders, subtracts a mean or median value from each timeslice and joins them together. The resulting complete timeslices are stored in a new folder in the same format as other timeslices and can be plotted with [plot_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#plot_timeslicesm).
@@ -100,6 +106,9 @@ If the running program has been stopped, it can be started again to continue wit
 If you want to run the program again with a different number of profiles or settings be aware that *3D_Grid_R?*-folders and the *proc*-folder in *profiles2mat* will be overwritten! If you want to keep also the “old” data, you can rename the folders before running [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) again.
 If *rad=1* all profiles will be stored in *rSlicerfolder/profiles2mat/proc/radargrams.mat* additionally. This requires large memory and could be problematic for big datasets. For large datasets using [profiles2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#profiles2radargramsm) is recommended for this purpose. Information on which profiles and channels are stored in there can be found in *radargrams.txt*. *x.mat* contains the x coordinates for the traces along a channel for each channel of each profile in a cell, *global_coords.mat* contains the corresponding global coordinates of the traces (if the area has been rotated, these are the rotated coordinates, which can be converted back to e.g. UTM by using *coordtrans.mat*), also in cells. *t.mat* is the time vector.
 If *save_sgy=1*, the binned data in each rectangle is saved in sgy-format (32-bit integer, big endian) for visualization in Kingdom Suite  in the folder *sgy_3D_bins*. For importing the data into Kingdom, see tutorial [here](https://github.com/tinawunderlich/MultichannelGPR/wiki/Import-of-3D-blocks-into-Kingdom-Suite).
+
+## prepareRadargramList.m
+For creating arbitrary positioned radargrams from a binned 3D block you can use [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_radargramm) for which you need a list of starting/ending coordinates of your planned profiles. For easier creation of this file you can use your GIS and create a shape-file with line features. prepareRadargramList.m can then be used to create a correctly formatted file from this shape-file.
 
 ## Processing_3Dblocks.m
 This script is used to process 3D binned data from [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm). The processed 3D blocks are stored in *3D_Grid_R?/proc* folders.
