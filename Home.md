@@ -42,7 +42,7 @@ Required optional toolboxes:
 
 The connections between the scripts (ellipsoids) with input and output data is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given in the sections below.
 
-![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow_neuDez2023.png)
+![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow_neuApril2024.png)
 _Architecture of MultichannelGPR_
 
 
@@ -56,6 +56,8 @@ You need GPR data from one of these equipments:
 3. a *.rd3* file (binary) with the data of all traces and channels for this profile.
 
 The main script of the program is called [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm), which loads these three data files for each profile, converts the raw data to *.mat* files, applies processing steps to the data and saves them as *.mat* files and then bins the data on a regular grid. If the area size is larger than handable by the computer, it can be divided into several rectangles.
+
+For very long profiles and a large area it might be better to separate the profile processing and binning into two scripts (for saving data in between and resolving memory issues). So instead of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) you can also use (1) [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#malaprocessingm) for processing of the profiles and (2) [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#bin_malaprocm) for binning of the processed profiles.
 
 > Note: If you collected your data triggered by the survey wheel and with GPS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Export_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
 
