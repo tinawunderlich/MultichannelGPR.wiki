@@ -21,8 +21,11 @@ coordinates.
 
 Files are saved in folder *Radargrams_bins*. If processed data has been used for creating radargrams the data is saved in folder *Radargrams_bins_proc*.
 
+## extract_3Dblock.m
+With this script you can extract a smaller block from the binned 3D area. It will be saved in the same format in a folder named *Small_3Dblock/3D_Grid_R1* for further compatibility with the other scripts such as [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_radargramm), [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm), [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#processing_3dblocksm) of [View_3Dblock.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#view_3dblockm).
+
 ## interpolate_Timeslices.m
-if you created timeslices/depthslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) and set wrong interpolation parameters, you can re-interpolate the timeslices in the *Timeslices/interpolated*-folder using this script (without creating the timeslices again, which can be quite time consuming).
+If you created timeslices/depthslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) and set wrong interpolation parameters, you can re-interpolate the timeslices in the *Timeslices/interpolated*-folder using this script (without creating the timeslices again, which can be quite time consuming).
 
 ## Joining_Adjusting_Tsl.m
 If data is measured on several days and the coupling between the measurements changed, e.g. due to rain, the timeslices can look heterogeneous. To adjust the timeslices, the data from the two days need to be processed individually by [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) first and stored in two folders (e.g. day1, day2). Then the script [Joining_Adjusting_Tsl.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#joining_adjusting_tslm) reads the timeslices from the two folders, subtracts a mean or median value from each timeslice and joins them together. The resulting complete timeslices are stored in a new folder in the same format as other timeslices and can be plotted with [plot_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#plot_timeslicesm).
