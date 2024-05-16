@@ -1,4 +1,9 @@
 Multichannel GPR systems require special handling taking into account the differences between channels. In addition, the amount of data can be very large, which again needs special handling.
 
-There are scripts for reading and processing of Mala MIRA and Sensors&Software Spidar multichannel data:
-MalaProcessing.m (in folder *Mala_Import*) and Spidar_Processing.m (in folder *SensorsSoftware_Import*).
+There are scripts for reading and processing of Mala MIRA and Sensors&Software Spidar multichannel data: MalaProcessing.m (in folder *Mala_Import*) and Spidar_Processing.m (in folder *SensorsSoftware_Import*). Afterwards there are special binning scripts (Bin_MalaProc.m and Bin_SpidarProc.m). Then you will have binned 3D data blocks from which you can e.g. create timeslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm). For Mala data processing and binning are combined in Mala3D.m, but due to its long runtime for large data amounts, it is only recommended for smaller areas.
+
+## MalaProcessing.m
+This script reads the Mala MIRA raw data files and applies processing on the profiles. This corresponds to the first part of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is especially recommended for a large number of long profiles. The data is saved as single precision numbers. Each profile is saved individually. The next step afterwards is the binning using [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#bin_malaprocm).
+
+## Spidar_Processing.m
+This script reads the Mala MIRA raw data files and applies processing on the profiles. This corresponds to the first part of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is especially recommended for a large number of long profiles. The data is saved as single precision numbers. Each profile is saved individually. The next step afterwards is the binning using [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#bin_malaprocm).
