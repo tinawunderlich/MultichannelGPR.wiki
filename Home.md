@@ -95,8 +95,11 @@ Then, change to mode=3, in which the file with the correct coordinates will be r
 
 After conversion and assigning of coordinates, all scripts can be used for further processing and visualization, except of Mala3D.m. For a general workflow, please have a look at the figure above.
 
-### Sensors&Software Pulse EKKO
+### Sensors&Software - Pulse EKKO
 You can import data measured with a **Pulse EKKO system** and a survey wheel using the script EKKO_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
+
+### Sensors&Software - Spidar
+You can import the multichannel data from a Spidar system equipped with a GPS. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels. 
 
 ### Radarteam Cobra CDB
 You can import data measured with a **Cobra CDB system** and a GPS using the script Radarteam_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
