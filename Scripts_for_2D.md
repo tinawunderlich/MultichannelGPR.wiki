@@ -46,9 +46,6 @@ Sometimes you can have two different datasets in the required *.mat*-format, but
 ## make_constant_dz.m
 This is a script for making a new depth vector with constant *dz* and adjusting the radargrams: When you applied topomigration with given *zmin/zmax* but different velocity models for each profile, the radargrams will all have different *dz* and thus different lengths. With this script the depth vector and radargrams are interpolated onto a unique depth vector with constant *dz*.
 
-## MalaProcessing.m
-This script reads the Mala MIRA raw data files and applies processing on the profiles. This corresponds to the first part of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) and is especially recommended for a large number of long profiles. The data is saved as single precision numbers. The next step afterwards is the binning using [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#bin_malaprocm).
-
 ## prepareMigrationFiles.m
 For the migrations in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration). You can either create them manually in the correct format or use this script.
 For the velocity model you have different options:
@@ -73,7 +70,7 @@ The workflow for processing, preparation of migration files and migration for da
 ![migration files](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/MigrationGSSI.png)
 
 ## Process_SingleProfile.m
-This script is used to test all available processing steps in order to show immediate changes in the data. It is provided with a graphical user interface (GUI, see figure below). Saving the order and parameters of the applied processing steps into a file *setting.txt* is optional and can be used in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm). No processed data will be saved.
+This script is used to test all available processing steps in order to show immediate changes in the data. It is provided with a graphical user interface (GUI, see figure below). Saving the order and parameters of the applied processing steps into a file *setting.txt* is optional and can be used in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm). No processed data will be saved.
 Required files are 
 
 1. for Mala: *.rd3* (data file) with all channels in one file, *.rad (header file) and *.pos (positioning file) (=*rSlicer* folder).
@@ -92,7 +89,7 @@ c.	Which channel of which profile shown can be selected with these two menues. I
 
 d.	Aspect ratio specifies the proportions of the axes of the plot.
 
-e.	The processing step of any box ticked in part g) will be shown in this register in the order in which they got selected. It is possible to change the sequence by either unticking or ticking the boxes in a different order or by dragging steps to the position wanted. Apply applies the currently selected processing steps to the profile and its channel(s) which are shown in the plot. *Delete all* clears the register. *Save settings* generates a file *Settings.txt* which contains all selected processing steps and information in the same order. It can be directly used for [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
+e.	The processing step of any box ticked in part g) will be shown in this register in the order in which they got selected. It is possible to change the sequence by either unticking or ticking the boxes in a different order or by dragging steps to the position wanted. Apply applies the currently selected processing steps to the profile and its channel(s) which are shown in the plot. *Delete all* clears the register. *Save settings* generates a file *Settings.txt* which contains all selected processing steps and information in the same order. It can be directly used for [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) or [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
 
 f.	This plot shows the channel(s) of the profile selected in part c). If *All* is chosen for displayed channels the red lines divide the channels from each other. It depends on the selection made in part b) if raw or processed data is shown.
 
@@ -106,13 +103,13 @@ This script can be used to apply processing steps to radargrams stored in format
 ![Processing](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/settingsRadargrams.png)
 
 ## profiles2radargrams.m
-This script is used to store the data of processed profiles from [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) in one data file *radargrams.mat*. For small campaigns this also can be done by setting *rad=1* in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm).
+This script is used to store the data of processed profiles from [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) or [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) in one data file *radargrams.mat*. For small campaigns this also can be done by setting *rad=1* in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm).
 Required files are *?_info.mat* (with ? being the name of the data file + profile number) from the *rSlicerfolder/profiles2mat*-folder,	*profileinfo.mat* and *?.mat* from the *rSlicerfolder/profiles2mat/proc*-folder.
 The computer system has to be given at *platform* (1 Linux, 2 Mac, 3 Windows). Name of the data files (*name*), number of profiles (*profiles*) and channels (*channels*) has to be given too.
 The script will check if the memory required for creating *radargrams.mat* is larger than the memory available. In this case the script will stop and the number of selected profiles or channels has to be reduced. Otherwise the script will continue with writing the data of the profiles and channels in *radargrams.mat*. Information on which profiles and channels are stored in there can be found in *radargrams.txt*. *x.mat* contains the x-coordinates for the traces along a channel for each channel of each profile in a cell, *global_coords.mat* contains the corresponding global coordinates of the traces, also in cells. *t.mat* is the time vector. The files will be stored in *profiles2mat/proc*.
 
 ## radargrams2sgy.m
-This script exports the radargrams created with [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or from another script in the *radargrams.mat* format to *.sgy*. These *.sgy*-files can be read into [Kingdom Suite](https://github.com/tinawunderlich/MultichannelGPR/wiki/Import-of-3D-blocks-into-Kingdom-Suite) or other programs.
+This script exports the radargrams in the *radargrams.mat* format to *.sgy*. These *.sgy*-files can be read into [Kingdom Suite](https://github.com/tinawunderlich/MultichannelGPR/wiki/Import-of-3D-blocks-into-Kingdom-Suite) or other programs.
 
 ## Sort_Radargrams.m
 This script assumes parallel profiles over an area and sorts them from south to north (changing the order of radargrams in the file)
