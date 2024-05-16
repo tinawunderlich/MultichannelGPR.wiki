@@ -55,9 +55,9 @@ You need GPR data from one of these equipments:
 2. a *.pos* file (ascii) with trace numbers and corresponding coordinates (of the positioning device), and
 3. a *.rd3* file (binary) with the data of all traces and channels for this profile.
 
-The main script of the program is called [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm), which loads these three data files for each profile, converts the raw data to *.mat* files, applies processing steps to the data and saves them as *.mat* files and then bins the data on a regular grid. If the area size is larger than handable by the computer, it can be divided into several rectangles.
+The main script of the program is called [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), which loads these three data files for each profile, converts the raw data to *.mat* files, applies processing steps to the data and saves them as *.mat* files and then bins the data on a regular grid. If the area size is larger than handable by the computer, it can be divided into several rectangles.
 
-For very long profiles and a large area it might be better to separate the profile processing and binning into two scripts (for saving data in between and resolving memory issues). So instead of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) you can also use (1) [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#malaprocessingm) for processing of the profiles and (2) [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#bin_malaprocm) for binning of the processed profiles.
+For very long profiles and a large area it might be better to separate the profile processing and binning into two scripts (for saving data in between and resolving memory issues). So instead of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) you can also use (1) [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) for processing of the profiles and (2) [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_malaprocm) for binning of the processed profiles.
 
 > Note: If you collected your data triggered by the survey wheel and with GPS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Export_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
 
@@ -65,13 +65,13 @@ The proposed workflow for Mala MIRA data is following:
 
 1. [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#check_t0m) (find best settings for t0 correction, which is probably "channelshift")
 1. [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) (find best order of processing steps and export this list of steps for use in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm))
-1. [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) (use the settings determined in the previous step to process the data before binning)
+1. [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) (use the settings determined in the previous step to process the data before binning)
 
 Now you should have the binned 3D blocks of data and the processed radargrams. Depending on what your aim is and if you need additional processing steps applied on either the 3D-blocks or the radargrams you can use different scripts now. To have a first look at the data now, it is convenient to make timeslices using the script [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm) and plot the timeslices together with the radargrams using [Tsl_Radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#Tsl_Radargramsm). To have a look at the binned 3D block from all directions use [View_3Dblock.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#View_3Dblockm).
 
 For further processing of the binned 3D blocks use [Processing_3Dblocks.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Processing_3Dblocksm) and for generation of radargrams from the binned data (either along the binning grid or freely along straight lines) you can use [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm) or [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm).
 
-Radargrams in a specific format (created by [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm), [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm), sometimes [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Mala3Dm) or [profiles2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#profiles2radargramsm)) can be postprocessed using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#Processingm).
+Radargrams in a specific format (created by [Bins2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#Bins2radargramsm), [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_Radargramm), sometimes [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#Mala3Dm) or [profiles2radargrams.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#profiles2radargramsm)) can be postprocessed using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#Processingm).
 
 If you have divided the area into several rectangles you can join these together using [Joining_Areas.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#joining_areasm). Nevertheless, this is not needed for the previously mentioned scripts such as [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm), because they use the data of the smaller rectangles and join them internally.
 
@@ -95,11 +95,11 @@ Then, change to mode=3, in which the file with the correct coordinates will be r
 
 After conversion and assigning of coordinates, all scripts can be used for further processing and visualization, except of Mala3D.m. For a general workflow, please have a look at the figure above.
 
-### Sensors&Software - Pulse EKKO
-You can import data measured with a **Pulse EKKO system** and a survey wheel using the script EKKO_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
+### Sensors&Software - Pulse EKKO Noggin
+You can import data measured with a **Pulse EKKO noggin system** and a survey wheel using the script Noggin_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
 ### Sensors&Software - Spidar
-You can import the multichannel data from a Spidar system equipped with a GPS. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels. 
+You can import the multichannel data from a Spidar system equipped with a GPS. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels ([Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) and [Bin_SpidarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_spidarprocm)). 
 
 ### Radarteam Cobra CDB
 You can import data measured with a **Cobra CDB system** and a GPS using the script Radarteam_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
