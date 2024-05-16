@@ -1,9 +1,9 @@
-The following parts are tutorials for experienced users who want to add their own processing functions into [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm), [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) or [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm). If you want to include them permanently, please create a feature request issue.
+The following parts are tutorials for experienced users who want to add their own processing functions into [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) or [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm). If you want to include them permanently, please create a feature request issue.
 
-## Own functions in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm)
+## Own functions in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm)
 Step 1: Prepare a function for processing in the same structure as the other processing functions (either for one channel (e.g. *DCremoval*) or using all channels at the same time (e.g. *channelshift*)) and save it in the *Processing* folder.
 
-Step 2: Open [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm). Change in the following sections:
+Step 2: Open [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm). Change in the following sections:
 
 ```
 %% Reading settings from file
