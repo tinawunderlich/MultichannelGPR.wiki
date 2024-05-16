@@ -11,7 +11,7 @@ Required files are *t.mat*, *x.mat*, *y.mat* and *data.mat* from *3D_Grid_R?* fo
 
 Created files are:
 * *x.mat*: Local coordinates along the profiles are saved in cells.
-* *globalcoords.mat*: Coordinates of the start and end of each profile are stored in cells. If the area has been rotated in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) the coordinates are local/rotated
+* *globalcoords.mat*: Coordinates of the start and end of each profile are stored in cells. If the area has been rotated in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) the coordinates are local/rotated
 coordinates.
 * *radargrams.mat*: Data of the radargrams are stored in cells.
 * *t.mat*: corresponding time vector [ns]
@@ -77,7 +77,7 @@ When creating timeslices you have several options, also depending on your data (
 For creating arbitrary positioned radargrams from a binned 3D block you can use [make_Radargram.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_radargramm) for which you need a list of starting/ending coordinates of your planned profiles. For easier creation of this file you can use your GIS and create a shape-file with line features. prepareRadargramList.m can then be used to create a correctly formatted file from this shape-file.
 
 ## Processing_3Dblocks.m
-This script is used to process 3D binned data from [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm). The processed 3D blocks are stored in *3D_Grid_R?/proc* folders.
+This script is used to process 3D binned data from [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm). The processed 3D blocks are stored in *3D_Grid_R?/proc* folders.
 Required files are *t.mat, x.mat, y.mat, z.mat, mask.mat* and *data.mat* from *3D_Grid_R?* folders (with ? being the numbers of rectangles given at *rectangles*).
 *settings_proc3D.txt* (or a similar name, figure below) in the *rSlicer*-folder is read, in which the processing steps can be enabled/disabled and sorted. Additionally, some processing steps require parameters. If *settings_proc3D.txt* is not found the program will generate it with default values, stop and request the user to modify the file and start again.
 Available processing steps are [Isochrone migration in 3D](https://github.com/tinawunderlich/MultichannelGPR/wiki/Migration#isochrone-migration-in-3d), [semblanceSmoothing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#semblancesmoothingm), [idw3dblock.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#idw3dblockm), [idw3dblock_topo.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#idw3dblock_topom), [linearInterpolation_3Dcube.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#linearinterpolation_3dcubem), [envelope.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#envelopem) and [coherence.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps#coherencem). 
@@ -91,5 +91,5 @@ Note: Due to large data sets, the functions will take a long time to run. Other 
 New folders for the rectangles are created (*3D_Grid_R?/processed*, with ? being the rectangle number). It contains a figure showing the location of the rectangle, *z.mat, x.mat, y.mat, data.mat, mask.mat* and *t.mat*. If the area has been rotated, *coordtrans.mat* is also saved which contains the local coordinates (after rotation) in the first two columns and the original coordinates (e.g. UTM) in the last two columns. It also contains a copy of the applied *settings_proc3D.txt*.
 
 ## Radargrams2bins.m
-This script uses data in *radargrams.mat*-format, e.g. GSSI data, and bins them onto a grid. The same functionalities are used as in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#mala3dm), e.g. rotation of the area for smaller files, division into rectangles, and so on.
+This script uses data in *radargrams.mat*-format, e.g. GSSI data, and bins them onto a grid. The same functionalities are used as in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), e.g. rotation of the area for smaller files, division into rectangles, and so on.
 
