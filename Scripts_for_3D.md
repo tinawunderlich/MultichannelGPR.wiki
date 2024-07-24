@@ -93,3 +93,14 @@ New folders for the rectangles are created (*3D_Grid_R?/processed*, with ? being
 ## Radargrams2bins.m
 This script uses data in *radargrams.mat*-format, e.g. GSSI data, and bins them onto a grid. The same functionalities are used as in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), e.g. rotation of the area for smaller files, division into rectangles, and so on.
 
+## Timeslices_kk_pieslicefilter.m
+Sometimes timeslices (or depthslices) contain stripe noise due to various factors: bumpy surface (ploughing traces) or differences in antennas that are not sufficiently corrected. An easy way to reduce this noise, if it is just in one direction, is to apply a wavenumber-wavenumber (kk) pieslicefilter (Wilken et al. 2012). But sometimes there are different directions of stripe noise in different parts of the area. This means cutting different parts and applying different filters before concatenating the areas again. This can be done with this script.
+
+* Step 1: Load your georeferenced timeslices with stripe noise into a GIS and create a shape file with the polygons for the different areas (see figure below, left side). If you have stripe noise in one direction only, you can omit this step and use the setting *all_area=1*.
+* Step 2: Set *use_old_settings=0*, *apply_to_tslnum=1* and choose as *tslnum* the timeslices where the stripe noise can be best seen. Run the script and choose the folder with the interpolated timeslices.
+* Step 3: When a figure with one part of the area opens, you are asked to pick a line in the direction of the stripe noise (see figure below). This has to be done for every part of the timeslices, but is saved for later use.
+* Step 4: The program now calculates the kk-spectrum of each parts and cuts out a "pieslice" in the direction of the stripe noise (see figure below). The resulting spectrum is converted back to x-y-domain and concatenated with the other filteres parts.
+
+For *apply_to_tslnum* the spectra and a comparison figure for *tslnum* are saved. If *apply_to_all_tsl=1*, it will eb appleid to all timeslices and the result is saved in the same MultichannelGPR-format in a new folder (the name can be given). For creating georeferenced figures from this, please use [Save_Tsl_Figures.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#save_tsl_figuresm).
+
+![Pieslicefilter](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Pieslicefilter.png)
