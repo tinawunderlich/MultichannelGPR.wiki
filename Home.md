@@ -6,8 +6,12 @@
 MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental) and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
+### Statement of need
+MultichannelGPR was designed to overcome the more or less "black-box" commercial software packages. Although these are mostly complete processing and visualization packages producing nice results, the exact data processing flow is partly obscured and the data can be extracted only at certain stages in specified data formats. Additionally, these programs mostly run only under Windows and/or licensed on single computers. Using closed proprietary software the inclusion of special processing steps by the user is not possible.
+
 What MultichannelGPR **is**: 
 * A collection of scripts for custom-fit GPR processing, depending on the needs of every user and data set.
+* Open source and extendable processing tool for multi- and single-channel data.
 * A flexible tool with control and access to the data at any stage.
 * A tool for easy export possibilities for figures of radargrams, timeslices and 3D-blocks.
 * A program with some GUIs for particular purposes.
@@ -15,6 +19,7 @@ What MultichannelGPR **is**:
 
 What MultichannelGPR **is not**: 
 * A finished program with one single GUI where you can click on buttons ("black box") doing an automatic processing of GPR data without user interaction.
+
 
 > Note: The scripts have not been tested with Octave!
 
