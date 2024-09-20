@@ -1,7 +1,7 @@
 Here is a collection of typical errors that occured and how to handle it.
 
 # Problem with uigetdir
-If you encounter an error related to the function "uigetdir" (and especially if you are working under Windows) when starting a script:
+If you encounter an error related to the functions "uigetdir" or "uigetfile" (and especially if you are working under Windows) when starting a script:
 Type `dir` in the Matlab command window and see if you find some files called e.g. temp.temp or similar (*.temp). Delete them in the Matlab command window with `delete temp.temp` and try again.
 
 This error occurs when you started a script and canceled during the selection of a folder. Then a temporary file will be written, which is corrupt and will prevent the proper running of the script.
