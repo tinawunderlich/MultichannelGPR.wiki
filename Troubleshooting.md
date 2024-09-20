@@ -1,6 +1,6 @@
 Here is a collection of typical errors that occured and how to handle it.
 
-# Problem with uigetdir
+# Problem with uigetdir or uigetfile
 If you encounter an error related to the functions "uigetdir" or "uigetfile" (and especially if you are working under Windows) when starting a script:
 Type `dir` in the Matlab command window and see if you find some files called e.g. temp.temp or similar (*.temp). Delete them in the Matlab command window with `delete temp.temp` and try again.
 
