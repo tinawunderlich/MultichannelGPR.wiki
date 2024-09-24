@@ -64,7 +64,11 @@ For the velocity model you have different options:
 
 For the topography you can either use the topography already incorporated in *global_coords.mat*, or you can provide the topography along the profiles in a *.txt*-file. When you provide a *.txt*-file, the (smoothed) topography will also be saved in *global_coords.mat*.
 There is also an option for smoothing the topography along the radargram, which is highly recommended!
-The resulting files are *vgrid.mat* and *topo.mat*. Both contain 1 x n cells (with n=number of radargrams). In *vgrid.mat* each cell contains a matrix of size ns x ntr (with ns=number of samples and ntr=number of traces) with the velocities for each sample/trace in m/ns. In *topo.mat* each cell contains a matrix of size ntr x 1 with the heights of each trace in m.
+The resulting files are *vgrid.mat* and *topo.mat*. 
+
+The data format of the resulting files is: Both contain 1 x n cells (with n=number of radargrams). In *vgrid.mat* each cell contains a matrix of size ns x ntr (with ns=number of samples and ntr=number of traces) with the velocities for each sample/trace in m/ns. In *topo.mat* each cell contains a matrix of size ntr x 1 with the heights of each trace in m.
+
+> Note: Sometimes the smoothing of topography just along each profile is not enough. If you encounter problems or jumps in topography between neighboring profiles, use [make_smooth_Topo.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D/_edit#make_smooth_topom) before creating *vgrid.mat* and *topo.mat*.
 
 The script will also display the recommended zmin and zmax values for the topomigration, which you can set in settings.txt when using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm). For this purpose it determines the maxtopo, mintopo and maxdepth for all profiles and creates "nice" (rounded) numbers for zmin and zmax.
 
