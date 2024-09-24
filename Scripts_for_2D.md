@@ -46,6 +46,12 @@ Sometimes you can have two different datasets in the required *.mat*-format, but
 ## make_constant_dz.m
 This is a script for making a new depth vector with constant *dz* and adjusting the radargrams: When you applied topomigration with given *zmin/zmax* but different velocity models for each profile, the radargrams will all have different *dz* and thus different lengths. With this script the depth vector and radargrams are interpolated onto a unique depth vector with constant *dz*.
 
+## make_smooth_Topo.m
+When taking the topography directly from GPS measurements, they are partly a bit noisy and may contain jumps. This is strongly affecting the topomigration in a negative way. So before topomigration, be sure that you smooth the topography. This script is not using each profile individually, but taking all profiles over the complete area, taking out the topography and smoothing it in 2D. Then, for each profile the smoothed topography is extracted and set back to *global_coords.mat*.
+
+Sometimes for large data sets you might had to split your profiles into different parts (e.g. Mala MIRA data split up into 16 folders each for one channel). Then you can give the number of folders in the parameter *num_folders*. This lets you choose e.g. 16 folders during start-up. The data from all folders is combined. This ensures that there are no jumps between different channels. If you want to smooth just one dataset, set *num_folders=1*.
+
+
 ## prepareMigrationFiles.m
 For the migrations in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration only). You can either create them manually in the correct format or use this script.
 For the velocity model you have different options:
