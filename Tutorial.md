@@ -68,7 +68,7 @@ For checking, you can also open the variable *global_coords* in MATLAB, which co
 
 ### Step 5
 
-Open the script [Scripts_for_2D/Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) and run it (you can ignore the only parameter UTMZone=32). A dialog box will appear and you have to select the *setCoords*-folder. After the data is read, a GUI will appear (For Windows users: If the figure is too large for your monitor, you can double-click on the figure title to adjust it to your screen size).
+Open the script [Scripts_for_2D/Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) and run it. A dialog box will appear and you have to select the *setCoords*-folder. After the data is read, a GUI will appear (For Windows users: If the figure is too large for your monitor, you can double-click on the figure title to adjust it to your screen size).
 
 ![13](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/13_ProcessSinlge.png)
 
@@ -84,7 +84,7 @@ When you are happy with the result, you can save the settings by pressing *Save 
 
 > Note: No processed data will be saved with this script! This is just for finding the best processing steps and parameters.
 
-You can now open the file *settings.txt* in a text editor. Each line starting with *do_...* represents one processing step and the number (>0) at the end of the line gives the order in which the processing steps are applied. If this number is 0, this step is not used. The lines directly after the *do_...*-lines are the parameters associated with the processing steps.
+You can now open the file *settings.txt* in a text editor. Each line starting with *do_...* represents one processing step and the number (>0) at the end of the line gives the order in which the processing steps are applied. If this number is 0, this step is not used. The lines directly after the *do_...*-lines are the parameters associated with the processing steps. You can also edit the settings in this file manually, before continuing to the next step.
 
 ![15](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/15_settings.png)
 
