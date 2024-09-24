@@ -47,7 +47,7 @@ Sometimes you can have two different datasets in the required *.mat*-format, but
 This is a script for making a new depth vector with constant *dz* and adjusting the radargrams: When you applied topomigration with given *zmin/zmax* but different velocity models for each profile, the radargrams will all have different *dz* and thus different lengths. With this script the depth vector and radargrams are interpolated onto a unique depth vector with constant *dz*.
 
 ## prepareMigrationFiles.m
-For the migrations in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration). You can either create them manually in the correct format or use this script.
+For the migrations in [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) you need a velocity model (*vgrid.mat*) and a topography file (*topo.mat*) (for the topomigration only). You can either create them manually in the correct format or use this script.
 For the velocity model you have different options:
 
 1. A constant velocity for all profiles.
@@ -60,12 +60,12 @@ For the topography you can either use the topography already incorporated in *gl
 There is also an option for smoothing the topography along the radargram, which is highly recommended!
 The resulting files are *vgrid.mat* and *topo.mat*. Both contain 1 x n cells (with n=number of radargrams). In *vgrid.mat* each cell contains a matrix of size ns x ntr (with ns=number of samples and ntr=number of traces) with the velocities for each sample/trace in m/ns. In *topo.mat* each cell contains a matrix of size ntr x 1 with the heights of each trace in m.
 
-The script will also display the recommended zmin and zmax values for the migration, which you can set in settings.txt when using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm). For this purpose it determines the maxtopo, mintopo and maxdepth for all profiles and creates "nice" (rounded) numbers for zmin and zmax.
+The script will also display the recommended zmin and zmax values for the topomigration, which you can set in settings.txt when using [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm). For this purpose it determines the maxtopo, mintopo and maxdepth for all profiles and creates "nice" (rounded) numbers for zmin and zmax.
 
 ![zmin and zmax](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/topo_minzMaxz.png)
 
 The workflow for processing, preparation of migration files and migration for data in *radargrams.mat*-format is shown in the figure below.
-> Note: Please take care that your data has a constant trace spacing if you want to perform a migration. You can use [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) to make a constant trace spacing. This has to be done before preparing your *vgrid.mat* and *topo.mat* files.
+> Note: Please take care that your data has a constant trace spacing if you want to perform a migration. You can use [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm) to make a constant trace spacing. This has to be done before preparing your *vgrid.mat* and *topo.mat* files!
 
 ![migration files](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/MigrationGSSI.png)
 
@@ -74,7 +74,6 @@ This script is used to test all available processing steps in order to show imme
 Required files are 
 
 1. for Mala: *.rd3* (data file) with all channels in one file, *.rad (header file) and *.pos (positioning file) (=*rSlicer* folder).
-1. for GSSI: *.DZT* (data file).
 1. for MultichannelGPR *.mat*-format: *radargrams.mat, t.mat, x.mat* and *global_coords.mat*.
 
 ![Process single profile](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Process_SingleProfile.png)
@@ -93,9 +92,12 @@ e.	The processing step of any box ticked in part g) will be shown in this regist
 
 f.	This plot shows the channel(s) of the profile selected in part c). If *All* is chosen for displayed channels the red lines divide the channels from each other. It depends on the selection made in part b) if raw or processed data is shown.
 
-g.	The processing steps can be chosen in this part of the GUI. Parameters can be changed for some steps. The fields only activate if the step is ticked or a variation is possible (e.g. for some methods of t0 correction). For testing different t0 correction methods using [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#check_t0m) previously is a better and faster option. Isochrone migration requires a vrms-vector and the corresponding t-vector as *.mat*-files. The path to each of them has to be set by clicking into the field and pressing return. A window will pop up in which the file can be selected. The order in which the different steps are selected is the same as the application will apply by pressing Apply in part e). How to change the order of the processing steps is described in part e).
+g.	The processing steps can be chosen in this part of the GUI. Parameters can be changed for some steps. The fields only activate if the step is ticked or a variation is possible (e.g. for some methods of t0 correction). For testing different t0 correction methods using [Check_t0.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#check_t0m) previously is a better and faster option. 
+> For the migrations you can only use a constant velocity here. If you want to use special velocity functions, you can create these using [prepareMigrationFiles.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#preparemigrationfilesm) and use them during [Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#processingm).
 
-Descriptions of the individual processing steps can be found here.
+The order in which the different steps are selected is the same as the application will apply by pressing Apply in part e). How to change the order of the processing steps is described in part e).
+
+Descriptions of the individual processing steps can be found [here](https://github.com/tinawunderlich/MultichannelGPR/wiki/Processing-steps).
 
 ## Processing.m
 This script can be used to apply processing steps to radargrams stored in format *radargrams.mat*. These can have been created from Mala,  GSSI or other data before. You can give the number of single or several radargrams. Processing steps will be read from a *settings.txt*-file (Figure below), which is automatically created if not present. You can then edit this file and start the script again. The processed radargrams are stored in a folder *processed* in the same format as before.
