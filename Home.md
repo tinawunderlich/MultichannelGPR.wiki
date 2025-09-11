@@ -47,7 +47,7 @@ Required optional toolboxes:
 
 The connections between the scripts (ellipsoids) with input and output data is visualized in the figure below. A general workflow based on this sketch, which can be applied to “standard data sets” will be given in the sections below.
 
-![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow_neuApril2024.png)
+![Workflow](https://github.com/tinawunderlich/MultichannelGPR/blob/main/img/Workflow_neuSeptember2025.png)
 _Architecture of MultichannelGPR_
 
 
@@ -100,14 +100,20 @@ Then, change to mode=3, in which the file with the correct coordinates will be r
 
 After conversion and assigning of coordinates, all scripts can be used for further processing and visualization, except of Mala3D.m. For a general workflow, please have a look at the figure above.
 
+### Mala Single channel data
+You can import data measured with a **Mala single channel system** (with and without GNSS data) using the script MalaSingle_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
+
 ### Sensors&Software - Pulse EKKO Noggin
 You can import data measured with a **Pulse EKKO noggin system** and a survey wheel using the script Noggin_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
 ### Sensors&Software - Spidar
-You can import the multichannel data from a Spidar system equipped with a GPS. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels ([Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) and [Bin_SpidarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_spidarprocm)). 
+You can import the multichannel data from a Spidar system equipped with a GNSS. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels ([Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) and [Bin_SpidarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_spidarprocm)). 
+
+### Proceq
+You can import data measured with a **Proceq system** and a GNSS using the script Proceq_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
 ### Radarteam Cobra CDB
-You can import data measured with a **Cobra CDB system** and a GPS using the script Radarteam_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
+You can import data measured with a **Cobra CDB system** and a GNSS using the script Radarteam_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
 
 ### Other data
 The *.mat*-format for radargrams in MultichannelGPR is as follows and you can bring any GPR data in this format in order to use the functionality of the program. The basic data consists of four files: *global_coords.mat, radargrams.mat, t.mat* and *x.mat*.
