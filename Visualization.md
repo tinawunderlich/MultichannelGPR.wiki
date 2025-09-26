@@ -53,13 +53,13 @@ If you have already created timeslices with [make_Timeslices.m](https://github.c
 Timeslices will be saved as georeferenced png that can be directly loaded into a GIS. 
 
 ## saveFigures.m
-This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-files. It does not provide processing steps, but has some options for colorscale and plot layout. If some picks have been made with [LayerPicking.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#layerpickingm), you can also plot them in the figures. In addition it saves a map where all profiles are indicated by arrows. It is also possible to export the radargrams as georeferenced PNGs, where t0 aligns with the profile coordinates and time/depth is perpendicular to it. These can be directly loaded into a GIS.
+This script saves the radargrams in *radargrams.mat*-format as *.png* or *.eps*-files. It does not provide processing steps, but has some options for colorscale and plot layout. If some picks have been made with [LayerPicking.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#layerpickingm), you can also plot them in the figures. In addition it saves a map where all profiles are indicated by arrows. It is also possible to export the radargrams as georeferenced PNGs, where t0 aligns with the profile coordinates and time/depth is perpendicular to it. These can be directly loaded into a GIS. You can also export a *geoJSON*-file with the locations of the profiles for direct import into QGIS.
 
 ## saveFigures_vgrid.m
 This script saves the velocity models in *vgrid.mat* used for migration as *.png* or *.eps*-files. It is also possible to export the models as georeferenced PNGs, where t0 aligns with the profile coordinates and time is perpendicular to it. These can be directly loaded into a GIS.
 
 ## saveProfileLocations.m
-With this script you can export a *shape*-file for direct import into a GIS with the locations of the profiles in *radargrams.mat*.
+With this script you can export a *geoJSON*-file for direct import into a GIS with the locations of the profiles (For Multichannel Mala MIRA data only).
 
 ## Tsl_Radargrams.m
 When starting the script you have to choose a folder containing timeslices and a folder containing radargrams in the format *radargrams.mat* (and corresponding *.mat*-files). When the area has been rotated during [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_malaprocm), [Bin_SpidarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_spidarprocm) or [Radargrams2bins.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#radargrams2binsm) and thus has local coordinates, the two plots (timeslices in a) and radargrams in b)) will be connected using the *coordtrans.mat* file in the Timeslices-folder by internally transforming the radargrams in the same local coordinate system as the timeslices.
