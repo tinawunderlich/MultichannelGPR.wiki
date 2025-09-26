@@ -1,6 +1,11 @@
 Multichannel GPR systems require special handling taking into account the differences between channels. In addition, the amount of data can be very large, which again needs special handling.
 
-There are scripts for reading and processing of Mala MIRA and Sensors&Software Spidar multichannel data: [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) (in folder *Mala_Import*) and [Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) (in folder *SensorsSoftware_Import*). Afterwards there are special binning scripts (Bin_MalaProc.m and Bin_SpidarProc.m). Then you will have binned 3D data blocks from which you can e.g. create timeslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm). For Mala data processing and binning are combined in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), but due to its long runtime for large data amounts, it is only recommended for smaller areas.
+There are scripts for reading and processing of Mala MIRA, ImpulseRadar Raptor and Sensors&Software Spidar multichannel data: [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) (in folder *Mala_Import*), [ImpulseRadar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#impulseradar_processingm) (in folder *ImpulseRadar_Import*) and [Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) (in folder *SensorsSoftware_Import*). 
+After processing, you have two options:
+1. Use a special binning script (Bin_MalaProc.m, Bin_ImpuseRadarProc.m and Bin_SpidarProc.m): Then you will have binned 3D data blocks from which you can e.g. create timeslices with [make_Timeslices.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_3D#make_timeslicesm). 
+1. Use a script for creating Sampleslices with balanced channels ([Sampleslices_MalaProc.m.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#sampleslices_malaprocm) and [Sampleslices_ImpulseRadarProc.m.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#sampleslices_impulseradarprocm)): You will receive horizontal slices for each timestep in which the data for each channel and each profile will be normalized. This reduces stripe noise from different channel characteristics in the timeslices. You can use these sampleslices for the creation of timeslices (make_Timeslices_from_SampleSlices.m) or for the [Pondview.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#pondviewm).
+
+For Mala data processing and binning are combined in [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), but due to its long runtime for large data amounts, it is only recommended for smaller areas.
 
 ## MalaProcessing.m
 This script reads the Mala MIRA raw data files and applies processing on the profiles. This corresponds to the first part of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) and is especially recommended for a large number of long profiles. The data is saved as single precision numbers. Each profile is saved individually. The next step afterwards is the binning using [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_malaprocm).
@@ -8,8 +13,20 @@ This script reads the Mala MIRA raw data files and applies processing on the pro
 ## Bin_MalaProc.m
 This script takes the processed profiles from [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) and bins them onto a regular grid. This corresponds to the second part of [Mala3d.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) and is recommended for a large number of long profiles. The data is saved as single precision numbers for reducing data volume.
 
+## Sampleslices_MalaProc.m
+This script uses the processed data from [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) and creates channel-profile-balanced sampleslices. In oder to reduce the runtime, you can also decrease the number of samples.
+
+## ImpulseRadar_Processing.m
+This script reads the ImpulseRadar raw data files and applies processing on the profiles. The data is saved as single precision numbers. Each profile is saved individually. 
+
+## Bin_ImpulseRadarProc.m
+This script takes the processed profiles from [ImpulseRadar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#impulseradar_processingm) and bins them onto a regular grid. The data is saved as single precision numbers for reducing data volume.
+
+## Sampleslices_ImpulseRadarProc.m
+For ImpulseRadar data comparable to: [Sampleslices_MalaProc.m.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#sampleslices_malaprocm)
+
 ## Spidar_Processing.m
-This script reads the Mala MIRA raw data files and applies processing on the profiles. The data is saved as single precision numbers. Each profile is saved individually. The next step afterwards is the binning using [Bin_SpidarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_spidarprocm).
+This script reads the Mala MIRA raw data files and applies processing on the profiles. The data is saved as single precision numbers. Each profile is saved individually. 
 
 ## Bin_SpidarProc.m
 This script takes the processed profiles from [Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) and bins them onto a regular grid. The data is saved as single precision numbers for reducing data volume.
