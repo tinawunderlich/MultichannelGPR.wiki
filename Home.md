@@ -3,7 +3,7 @@
 
 ## Introduction
 
-MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental), Mala single channel, Proceq and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
+MultichannelGPR is a collection of Matlab-Scripts for processing and visualization of Ground Penetrating Radar (GPR) data. Although it was originally intended for the use on Mala MIRA data, it evolved to a more general purpose program. You can also import GSSI data, Sensors&Software Pulse EKKO data (not tested too well, still experimental), Impulse Radar Raptor data, Mala single channel, Proceq and Radarteam Cobra CDB data (not tested too well, still experimental). Once in the correct *.mat* format, the processing scripts can be applied independent of the original data format. The advantage of saving the data as *.mat* files is that it can also be read by Matlab or Octave without using the MultichannelGPR scripts and own processing or visualization can be applied. In addition, the binary format of *.mat* files is well documented
 (https://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf). Nevertheless, it is also possible to export the data in *.sgy* format for use in other programs.
 
 ### Statement of need
@@ -31,7 +31,8 @@ What MultichannelGPR **is not**:
 1. When running a script and a message occurs saying "File xy.m is not found in the current folder or on the MATLAB path", please choose "Change folder".
 1. For the general workflow for your specific data, have a look below. 
 1. Please make sure that your paths and file names do not contain any spaces.
-1. If you encounter problems, this might be caused by a variety of things, including "new" data formats that I have never tested (this can even be caused by different software versions when collecting data, a different mode of collection or another GPS/total station device). You can create a bug report or suggest new/improved features using issues.
+1. If you encounter problems, this might be caused by a variety of things, including "new" data formats that I have never tested (this can even be caused by different software versions when collecting data, a different mode of collection or another GNSS/total station device). You can create a bug report or suggest new/improved features using issues.
+1. If you get an error message stating that some function requires a special toolbox, please contact me. As is it hard for me to find out about these dependencies, an email is much appreciated! My aim is to use no special toolboxes except from the basic MATLAB license.
 
 ## System requirements
 
@@ -39,7 +40,6 @@ The scripts have only been tested with MATLAB, but some of them should also run 
 
 Required optional toolboxes:
 - Parallel Computing Toolbox (optional)
-- Mapping Toolbox (used in saveProfileLocations.m, and optionally in saveFigures.m and Sort_Radargrams.m)
 
 
 
@@ -64,7 +64,7 @@ The main script of the program is called [Mala3D.m](https://github.com/tinawunde
 
 For very long profiles and a large area it might be better to separate the profile processing and binning into two scripts (for saving data in between and resolving memory issues). So instead of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) you can also use (1) [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) for processing of the profiles and (2) [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_malaprocm) for binning of the processed profiles.
 
-> Note: If you collected your data triggered by the survey wheel and with GPS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Export_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
+> Note: If you collected your data triggered by the survey wheel and with GNSS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Export_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
 
 The proposed workflow for Mala MIRA data is following:
 
@@ -108,6 +108,9 @@ You can import data measured with a **Pulse EKKO noggin system** and a survey wh
 
 ### Sensors&Software - Spidar
 You can import the multichannel data from a Spidar system equipped with a GNSS. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels ([Spidar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#spidar_processingm) and [Bin_SpidarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_spidarprocm)). 
+
+### ImpulseRadar - Raptor
+You can import the multichannel data from a Raptor system equipped with a GNSS or total station. The processing of the data is similar to the Mala data also taking into account time shift corrections between the different channels ([ImpulseRadar_Processing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#impulseradar_processingm) and [Bin_ImpulseRadarProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_impulseradarprocm)). 
 
 ### Proceq
 You can import data measured with a **Proceq system** and a GNSS using the script Proceq_Convert.m. This has not been tested thoroughly, so please be careful. Any further help, suggestions and test data is appreciated.
