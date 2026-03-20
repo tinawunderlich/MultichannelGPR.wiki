@@ -60,11 +60,21 @@ You need GPR data from one of these equipments:
 2. a *.pos* file (ascii) with trace numbers and corresponding coordinates (of the positioning device), and
 3. a *.rd3* file (binary) with the data of all traces and channels for this profile.
 
+### New workflow (March 2026) for Mala MIRA data:
+1. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Mala_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates.
+2. Use _Mala_CheckCoordinates.mlapp_, which is a GUI for manually checking the coordinates. You can also delete or move coordinate points. This is important when you have jumps e.g. due to missing GNNS accuracy.
+3. Use [Process_SingleProfile.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Scripts_for_2D#process_singleprofilem) (find best order of processing steps and export this list of steps for use in the next script).
+4. Run [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) for reading raw data, setting coordinates and process the data.
+5. Run _Sampleslices_MalaProc.m_, which takes all processed profiles and creates sample slices, where each channel is balanced. This reduces stripes in the timeslice. Caution: This script is slow if you have large areas!
+6. For creating timeslices, you can use _make_Timeslices_from_SampleSlices.m_.
+7. You can also visualize the sampleslices as a PondView with [PondViewer.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Visualization#pondviewerm).
+
+### Old workflow (still works, but the new one is better ;-)):
 The main script of the program is called [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm), which loads these three data files for each profile, converts the raw data to *.mat* files, applies processing steps to the data and saves them as *.mat* files and then bins the data on a regular grid. If the area size is larger than handable by the computer, it can be divided into several rectangles.
 
 For very long profiles and a large area it might be better to separate the profile processing and binning into two scripts (for saving data in between and resolving memory issues). So instead of [Mala3D.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#mala3dm) you can also use (1) [MalaProcessing.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#malaprocessingm) for processing of the profiles and (2) [Bin_MalaProc.m](https://github.com/tinawunderlich/MultichannelGPR/wiki/Multichannel-Processing#bin_malaprocm) for binning of the processed profiles.
 
-> Note: If you collected your data triggered by the survey wheel and with GNSS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Export_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
+> Note: If you collected your data triggered by the survey wheel and with GNSS/total station attached (distance mode), you can continue with the workflow below. If you collected your data triggered by an external GPS mouse giving a PPS signal (time mode), you have to combine the coordinates and data traces with the use of the PPS signal. For this aim run *Mala_Import/convert_PPS2pos.m* first. This creates new *.pos*-files with the correct assignment of trace numbers and coordinates. Afterwards continue with the workflow below.
 
 The proposed workflow for Mala MIRA data is following:
 
